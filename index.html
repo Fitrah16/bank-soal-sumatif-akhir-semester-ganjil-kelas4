@@ -1,0 +1,3172 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Soal Kelas 4</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      font-family: 'Arial', sans-serif;
+    }
+    html {
+      height: 100%;
+    }
+    .container {
+      min-height: 100%;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      font-size: 16px;
+    }
+    .btn-primary {
+      background: #f97316;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+    }
+    .btn-secondary {
+      background: #fbbf24;
+      color: #78350f;
+    }
+    .btn-secondary:hover {
+      background: #f59e0b;
+      transform: translateY(-2px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .question-option {
+      padding: 16px;
+      border: 2px solid #fed7aa;
+      border-radius: 8px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: white;
+    }
+    .question-option:hover {
+      border-color: #f97316;
+      background: #fff7ed;
+    }
+    .question-option.selected {
+      border-color: #f97316;
+      background: #ffedd5;
+    }
+    .question-option.correct {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+    .question-option.incorrect {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+    .spinner {
+      border: 3px solid #fed7aa;
+      border-top: 3px solid #f97316;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .fade-in {
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .copyright {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div class="container" id="app"></div>
+  <script>
+    const defaultConfig = {
+      app_title: "BANK SOAL KELAS 4 SEMESTER GANJIL",
+      login_label: "Nama Siswa",
+      subject_menu_title: "Pilih Mata Pelajaran",
+      ranking_menu_title: "Ranking Kelas",
+      background_color: "#fbbf24",
+      surface_color: "#ffffff",
+      text_color: "#78350f",
+      primary_action_color: "#f97316",
+      secondary_action_color: "#fbbf24"
+    };
+
+    let currentStudent = null;
+    let currentClass = null;
+    let currentQuestions = [];
+    let currentAnswers = [];
+    let currentQuestionIndex = 0;
+    let testResults = [];
+
+    const motivationalQuotes = [
+      "Belajar hari ini, sukses di masa depan! 🌟",
+      "Kamu bisa melakukannya! Semangat belajar! 💪",
+      "Setiap usaha akan membuahkan hasil yang manis! 🍎",
+      "Jangan menyerah, terus berjuang! 🚀",
+      "Belajar adalah kunci kesuksesan! 🔑"
+    ];
+
+    const questionBank = {
+      "Pendidikan Pancasila": {
+        "Bab 1: Mengenal Lingkungan Sekitar": [
+          {
+            question: "Masyarakat Indonesia dikenal sebagai masyarakat yang beragam atau.....",
+            options: ["Terpadu", "Majemuk", "Manunggal", "Homogen"],
+            correct: 1
+          },
+          {
+            question: "Berikut beberapa keragaman identitas di lingkungan masyarakat, kecuali......",
+            options: ["Adat istiadat", "Agama", "Budaya", "Prinsip hidup"],
+            correct: 3
+          },
+          {
+            question: "Keanekaragaman budaya di Indonesia harus dipandang sebagai....",
+            options: ["Warisan yang harus ditinggalkan", "Kekayaan bangsa guna meningkatkan persatuan dan kesatuan", "Menghambat kemajuan bangsa", "Peninggalan yang harus disimpan"],
+            correct: 1
+          },
+          {
+            question: "Berikut contoh kerja sama dalam keragaman budaya di lingkungan masyarakat, kecuali.....",
+            options: ["Membangun pos ronda", "Membersihkan lingkungan", "Merayakan hari ulang tahun diri sendiri", "Menyiapkan perayaan hari kemerdekaan Indonesia"],
+            correct: 2
+          },
+          {
+            question: "Menghormati keragaman budaya dapat dilakukan dengan cara",
+            options: ["Memandang rendah budaya daerah lain", "Menonjolkan kebudayaan daerah sendiri", "Mempelajari budaya daerah lain", "Menjelek-jelekkan kesenian daerah lain"],
+            correct: 2
+          },
+          {
+            question: "Seluruh masyarakat Indonesia perlu membangun jati diri dalam kebinekaan di masyarakat agar",
+            options: ["Indonesia menjadi negara yang terkenal", "Banyak warga asing pindah ke Indonesia", "Negara lain menghormati Indonesia", "Terhindar dari perpecahan dan permusuhan"],
+            correct: 3
+          },
+          {
+            question: "Contoh kegiatan dalam kehidupan sehari-hari yang dapat menyatukan keragaman budaya yang ada di masyarakat adalah",
+            options: ["Membangun poskamling", "Bekerja sesuai profesi masing-masing", "Izin ketika ada kegiatan kerja bakti", "Membiarkan tetangga yang sedang kesusahan"],
+            correct: 0
+          },
+          {
+            question: "Setiap warga hendaknya menghargai keragaman di setiap lingkungan. Salah satu contoh kegiatan yang menunjukkan upaya menjaga keragaman di lingkungan sekolah adalah",
+            options: ["Mendengarkan nasihat orang tua", "Gotong royong memperbaiki jalan yang rusak", "Bekerja sama membersihkan ruang kelas", "Membantu tetangga yang kesusahan"],
+            correct: 2
+          },
+          {
+            question: "Perhatikan rumah adat berikut!\n1) Rumah bolon\n2) Rumah gadang\n3) Rumah lamin\n4) Rumah gapura candi bentar\nRumah adat yang berada di Pulau Sumatra ditunjukkan oleh nomor",
+            options: ["(1) dan (2)", "(2) dan (3)", "(1) dan (3)", "(2) dan (4)"],
+            correct: 0
+          },
+          {
+            question: "Salah satu upaya melestarikan budaya daerah adalah",
+            options: ["Mempelajari tarian daerah", "Menonton pentas seni musik luar negeri", "Bangga dengan beragam jenis tarian dari negara lain", "Menjelek-jelekkan tarian daerah"],
+            correct: 0
+          },
+          {
+            question: "Sikap yang tepat terhadap teman yang berbeda suku bangsa adalah",
+            options: ["Diam saja", "Bersaing", "Hidup rukun", "Mengolok-olok"],
+            correct: 2
+          },
+          {
+            question: "Bila dari suku lain sedang tertimpa musibah, tindakan yang seharusnya dilakukan adalah",
+            options: ["Melihatnya", "Membantu sesuai kemampuan", "Mendengar laporannya", "Menginformasikannya pada setiap orang"],
+            correct: 1
+          },
+          {
+            question: "Bila berbicara dengan teman atau orang lain yang berasal dari suku berbeda dengan kita sebaiknya menggunakan bahasa",
+            options: ["Jawa", "Inggris", "Indonesia", "Arab"],
+            correct: 2
+          },
+          {
+            question: "Suku Makassar berasal dari provinsi",
+            options: ["Jawa Barat", "Sulawesi Selatan", "Kalimantan Selatan", "Sumatra Selatan"],
+            correct: 1
+          },
+          {
+            question: "Tata tinggal di Desa Asri. Di sekitar tempat tinggal Tata terdapat kenampakan lingkungan berikut.\n1) Rumah\n2) Puskesmas\n3) Sawah\n4) Tempat ibadah\n5) Pasar tradisional\nKenampakan lingkungan yang merupakan fasilitas umum ditunjukkan nomor....",
+            options: ["1), 2), dan 3)", "1), 2), dan 5)", "2), 4), dan 5)", "2), 3), dan 4)"],
+            correct: 2
+          },
+          {
+            question: "Lurah sebagai PNS diangkat oleh....",
+            options: ["Camat", "Bupati/wali kota", "Warga desa", "Gubernur"],
+            correct: 1
+          },
+          {
+            question: "Dalam merencanakan pembangunan, lurah dibantu oleh",
+            options: ["Sekretaris lurah", "Dewan kelurahan", "RW", "Camat"],
+            correct: 1
+          },
+          {
+            question: "Tino tinggal di Desa Ketitang. Wilayah desa dipimpin oleh seorang",
+            options: ["Camat", "Bupati", "Presiden", "Kepala desa"],
+            correct: 3
+          },
+          {
+            question: "Istilah desa di Provinsi Aceh adalah.....",
+            options: ["Gampong", "Negeri", "Camat", "Kampung"],
+            correct: 0
+          },
+          {
+            question: "Berikut bagian-bagian kecuali perangkat desa.",
+            options: ["Sekretaris desa", "Pamong desa", "Kepala dusun", "Warga desa"],
+            correct: 3
+          },
+          {
+            question: "Badan Permusyawaratan Desa menetapkan peraturan desa bersama",
+            options: ["Warga desa", "Kepala desa", "Ketua RW", "Camat"],
+            correct: 1
+          },
+          {
+            question: "Fariz pandai memainkan angklung dan kecapi. Kedua alat musik tradisional tersebut merupakan identitas dari daerah.....",
+            options: ["Papua", "Jawa Barat", "Nusa Tenggara Timur", "Maluku"],
+            correct: 1
+          },
+          {
+            question: "Tari kecak dan janger berasal dari daerah",
+            options: ["Bali", "Papua", "Maluku", "Palembang"],
+            correct: 0
+          },
+          {
+            question: "Bhinneka Tunggal Ika merupakan... bangsa Indonesia yang sesuai dengan keragaman masyarakat Indonesia.",
+            options: ["Prinsip", "Dasar negara", "Semboyan", "Falsafah"],
+            correct: 2
+          },
+          {
+            question: "Contoh sikap menghargai keragaman di lingkungan sekolah adalah ....",
+            options: ["Bergaul dengan teman yang pandai saja", "Bergaul dengan teman tanpa memandang perbedaan", "Meminjami teman peralatan tulis", "Mengajak teman jajan"],
+            correct: 1
+          },
+          {
+            question: "Salah satu keunggulan bangsa Indonesia yang menjadi kebanggaan nasional adalah....",
+            options: ["Memiliki keragaman budaya", "Banyaknya jumlah pengangguran", "Sering terjadi pergesekan antarsuku", "Budaya yang lebih tinggi daripada lainnya"],
+            correct: 0
+          },
+          {
+            question: "Bangsa Indonesia memiliki banyak keragaman, mulai dari suku hingga kebudayaannya. Semua keragaman itu disatukan dengan semboyan bangsa. Semboyan bangsa Indonesia yang tepat dalam menyikapi keragaman budaya adalah....",
+            options: ["Tut Wuri Handayani", "Ing Ngarsa Sung Tuladha", "Bhinneka Tunggal Ika", "Ing Madya Mangun Karsa"],
+            correct: 2
+          },
+          {
+            question: "Setiap warga hendaknya menghargai keragaman, termasuk di lingkungan keluarga. Contoh sikap menghargai keragaman di lingkungan keluarga adalah",
+            options: ["Mendengarkan penjelasan orang tua", "Bergotong royong memperbaiki rumah", "Menghargai pendapat anggota keluarga", "Mengerjakan PR"],
+            correct: 2
+          },
+          {
+            question: "Contoh kegiatan dalam kehidupan sehari-hari yang dapat menyatukan keragaman yang ada di masyarakat adalah....",
+            options: ["Membangun poskamling", "Bekerja sesuai profesi masing-masing", "Izin ketika ada kegiatan kerja bakti", "Membiarkan tetangga yang sedang kesusahan"],
+            correct: 0
+          },
+          {
+            question: "Bhinneka Tunggal Ika merupakan istilah yang sangat penting untuk dipahami, dihayati, serta diamalkan nilai-nilainya oleh masyarakat yang memiliki keragaman dalam kehidupannya. Hal tersebut ditujukan untuk mewujudkan kehidupan yang",
+            options: ["Merdeka, kuat, dan adidaya", "Selaras, serasi, dan seimbang", "Maju, bebas, dan kuat", "Kuat, hebat, dan merdeka"],
+            correct: 1
+          },
+          {
+            question: "Perilaku berikut yang menunjukkan sikap menghargai keragaman suku adalah .....",
+            options: ["Setiap suku memiliki harkat dan martabatnya yang berbeda-beda", "Menonjolkan perbedaan tiap-tiap suku", "Mengutamakan kepentingan bersama di atas kepentingan suku", "Memandang rendah suku lain"],
+            correct: 2
+          },
+          {
+            question: "Makna Bhinneka Tunggal Ika bagi bangsa Indonesia adalah",
+            options: ["Perpecahan dalam perbedaan", "Keanekaragaman sulit dipersatukan", "Walaupun berbeda-beda, tetap satu jua", "Perbedaan menimbulkan perpecahan"],
+            correct: 2
+          },
+          {
+            question: "Sikap yang tepat menghadapi keragaman suku di lingkungan sekitar adalah",
+            options: ["Berdebat tentang hal-hal yang tidak perlu", "Menghargai adat dan budaya suku lain", "Memprotes tradisi adat yang dilakukan", "Tidak menghargai budaya lain"],
+            correct: 1
+          },
+          {
+            question: "Salah satu upaya menyikapi keberagaman budaya daerah dengan tepat adalah saling menghargai budaya daerah dengan cara-cara berikut, kecuali….",
+            options: ["Mempelajari semua kesenian tradisional", "Mengadakan pertukaran pemuda antardaerah", "Mengakui keanekaragaman budaya daerah", "Mengembangkan kebudayaan daerah masing-masing"],
+            correct: 0
+          },
+          {
+            question: "Perhatikan makanan tradisional berikut!\n1) Pempek\n2) Bika ambon\n3) Kerak telur\n4) Sate lilit\nMakanan tradisional dari Bali ditunjukkan nomor",
+            options: ["1)", "2)", "3)", "4)"],
+            correct: 3
+          },
+          {
+            question: "Salah satu upaya melestarikan budaya daerah adalah….",
+            options: ["Mempelajari kesenian daerah", "Menonton pentas seni musik luar negeri", "Bangga dengan beragam jenis tarian dari negara lain", "Menjelek-jelekkan tarian daerah"],
+            correct: 0
+          },
+          {
+            question: "Negara Indonesia terdiri atas beragam suku dan budaya. Sikap yang harus dikembangkan dalam mewujudkan persatuan dalam keberagaman adalah…..",
+            options: ["Menghapuskan semua perbedaan", "Memandang rendah suku dan budaya lain", "Menganggap suku dan budaya sendiri yang paling baik", "Menerima keberagaman suku dan budaya sebagai kekayaan bangsa"],
+            correct: 3
+          },
+          {
+            question: "Hal yang harus dibiasakan untuk membangun jati diri bangsa dalam keberagaman adalah....",
+            options: ["Sikap mau menang sendiri", "Bekerja sendiri tanpa mau bekerja sama dengan orang lain", "Menjelek-jelekkan budaya daerah lain", "Menerapkan sikap tolong-menolong tanpa membeda-bedakan identitas"],
+            correct: 3
+          },
+          {
+            question: "Walaupun berbeda pendapat dengan teman saat musyawarah, kita harus",
+            options: ["Marah-marah", "Menghargai dan menghormati", "Tidak setuju", "Setuju dengan marah"],
+            correct: 1
+          },
+          {
+            question: "Beragam budaya dimiliki oleh bangsa Indonesia, mulai dari bahasa, rumah adat, pakaian adat, dan sebagainya. Kebudayaan Indonesia yang beragam patut disyukuri karena....",
+            options: ["Membuat bangsa Indonesia dihormati", "Menjadikan Indonesia negara maju", "Merupakan suatu kelemahan bangsa", "Merupakan anugerah dari Tuhan Yang Maha Esa"],
+            correct: 3
+          },
+          {
+            question: "Desa merupakan kesatuan wilayah yang dihuni oleh ……",
+            options: ["Warga kecamatan", "Sejumlah warga", "Perangkat desa", "Aparat desa"],
+            correct: 1
+          },
+          {
+            question: "Kepala desa dipilih oleh warga desa dan dilantik oleh...",
+            options: ["Camat", "Bupati", "Gubernur", "BPD"],
+            correct: 1
+          },
+          {
+            question: "Kepala kelurahan digaji melalui…..",
+            options: ["Tanah bengkok", "Pemerintah", "BPD", "Camat"],
+            correct: 1
+          },
+          {
+            question: "Pemerintahan desa terdiri atas kepala desa dan ……",
+            options: ["Ketua RW", "Kepala dusun", "Perangkat desa", "Warga desa"],
+            correct: 2
+          },
+          {
+            question: "Tarian daerah, lagu daerah, rumah adat, serta makanan tradisional merupakan keragaman identitas masyarakat yang berupa.......",
+            options: ["Teknologi", "Budaya daerah", "Pengetahuan", "Karya sastra"],
+            correct: 1
+          },
+          {
+            question: "Rumah tongkonan merupakan rumah adat dari daerah....",
+            options: ["Sulawesi Selatan", "Kalimantan Utara", "Sumatra Utara", "Bali"],
+            correct: 0
+          },
+          {
+            question: "Tindakan yang menunjukkan sikap tidak menghargai sesama adalah.....",
+            options: ["Menghina teman yang gagal ujian", "Tidak membantu teman saat ujian", "Belajar sebelum ujian", "Jujur saat ujian"],
+            correct: 0
+          },
+          {
+            question: "Contoh sikap saling menghargai budaya bangsa adalah ……",
+            options: ["Mempelajari budaya daerah lain", "Merendahkan kesenian daerah lain", "Merasa budaya sendiri paling baik", "Membenci budaya daerah lain"],
+            correct: 0
+          },
+          {
+            question: "Temanmu pandai menarikan berbagai tarian daerah. Sikapmu yang tepat adalah",
+            options: ["Mengejek teman tersebut", "Tidak peduli", "Bangga karena ia melestarikan kesenian daerah", "Tidak suka karena mengganggu belajarnya"],
+            correct: 2
+          },
+          {
+            question: "Keberagaman suku bangsa, agama, ras, dan antargolongan merupakan kekayaan bangsa yang sangat berharga, meskipun berbeda-beda kita tetap merupakan satu kesatuan. Dampak positif keberagaman tersebut bagi bangsa Indonesia adalah …….",
+            options: ["Mempermudah masyarakatnya dalam mewujudkan cita-cita nasional", "Menjadikan bangsa yang dihargai bangsa lain karena kemajemukannya", "Sebagai salah satu unsur yang dapat menumbuhkan sikap etnosentrisme", "Menunjukkan luas dan kayanya unsur-unsur budaya"],
+            correct: 1
+          },
+          {
+            question: "Kehidupan di lingkungan tempat tinggal harus berdasarkan pada.....",
+            options: ["Aturan agama, adat istiadat, dan aturan hukum", "Keadaan dan perkembangan lingkungan sekitar", "Kemajuan ilmu pengetahuan dan teknologi", "Ketentuan yang telah disepakati"],
+            correct: 0
+          }
+        ],
+        "Bab 2: Aku Anak yang Disiplin": [
+          {
+            question: "Aturan dibuat untuk menjadikan kehidupan masyarakat . . . .",
+            options: ["kacau", "gelisah", "tenteram", "banyak masalah"],
+            correct: 2
+          },
+          {
+            question: "Aturan keluarga berlaku untuk . . . .",
+            options: ["ayah dan ibu", "kakak dan adik", "semua anggota keluarga", "anggota keluarga dan tetangga"],
+            correct: 2
+          },
+          {
+            question: "Sebelum berangkat sekolah, sebaiknya . . . .",
+            options: ["berpamitan pada orang tua", "minta uang saku", "minta iuran sekolah", "mencuci piring"],
+            correct: 0
+          },
+          {
+            question: "Regu piket kebersihan di sekolah sebaiknya datang . . . .",
+            options: ["lebih awal", "tepat waktu", "terlambat", "paling akhir"],
+            correct: 0
+          },
+          {
+            question: "Aturan yang paling awal kita temui adalah aturan yang ada di lingkungan . . . .",
+            options: ["sekolah", "keluarga", "kelas", "tempat bermain"],
+            correct: 1
+          },
+          {
+            question: "Aturan di sekolah dibuat untuk mengatur agar kehidupan warga sekolah dapat berjalan dengan . . . .",
+            options: ["untung", "tertib", "cepat", "terpaksa"],
+            correct: 1
+          },
+          {
+            question: "Jika tidak ada aturan dalam kehidupan di lingkungan masyarakat, maka yang akan terjadi adalah . . . .",
+            options: ["sejahtera", "ketertiban", "kekacauan", "ketenteraman"],
+            correct: 2
+          },
+          {
+            question: "Siswa yang selalu mematuhi peraturan di sekolah, berarti ia menunjukkan sikap . . . .",
+            options: ["pandai belajar", "kerja keras", "tanggung jawab", "rendah hati"],
+            correct: 2
+          },
+          {
+            question: "Tata tertib dan peraturan yang ada di sekolah dibuat oleh . . . .",
+            options: ["murid dan wali murid", "guru dan kepala sekolah", "komite sekolah", "seluruh wali murid"],
+            correct: 1
+          },
+          {
+            question: "Aturan di suatu tempat . . . dengan tempat yang lain.",
+            options: ["sama persis", "hasil jiplakan", "berbeda", "tidak berbeda"],
+            correct: 2
+          },
+          {
+            question: "Contoh peraturan di lingkungan keluarga adalah . . . .",
+            options: ["lama belajar harus berjam-jam", "mengumpulkan tugas tepat waktu", "jika meninggalkan rumah harus izin", "mengenakan seragam sesuai jadwal"],
+            correct: 2
+          },
+          {
+            question: "Peraturan yang ada di jalan raya dikenal sebagai peraturan . . . .",
+            options: ["jalanan", "jalan pintas", "lalu lintas", "polisi"],
+            correct: 2
+          },
+          {
+            question: "Tindakan berikut dilarang di lingkungan sekolah, kecuali . . . .",
+            options: ["merokok di sekolah", "berkelahi", "membawa senjata tajam", "bersaing meraih prestasi"],
+            correct: 3
+          },
+          {
+            question: "Seseorang yang tidak mematuhi peraturan akan merugikan . . . .",
+            options: ["diri sendiri", "orang lain", "pejalan kaki", "diri sendiri dan orang lain"],
+            correct: 3
+          },
+          {
+            question: "Tamu yang bermalam wajib lapor pada ketua RT. Peraturan tersebut merupakan contoh peraturan yang berlaku di lingkungan . . . .",
+            options: ["sekolah", "puskesmas", "keluarga", "masyarakat"],
+            correct: 3
+          },
+          {
+            question: "Mematuhi peraturan seharusnya dilakukan di . . . .",
+            options: ["lingkungan sekolah", "lingkungan keluarga", "lingkungan masyarakat", "setiap lingkungan"],
+            correct: 3
+          },
+          {
+            question: "Jika seseorang tidak mematuhi peraturan, maka ia akan mendapat . . . .",
+            options: ["hukuman atau sanksi", "hadiah", "pujian", "penghargaan"],
+            correct: 0
+          },
+          {
+            question: "Sikap yang tepat dalam berteman di sekolah adalah . . . .",
+            options: ["memilih yang pandai", "memilih yang kaya", "tidak membedakan-bedakan", "acuh tak acuh"],
+            correct: 2
+          },
+          {
+            question: "Jika bertamu, yang pertama sebaiknya dilakukan adalah . . . .",
+            options: ["duduk di kursi tamu", "masuk ruang tamu", "mengucap salam", "meminta air minum"],
+            correct: 2
+          },
+          {
+            question: "Kamu harus berbuat sopan terhadap . . . .",
+            options: ["siapa saja", "orang tua", "kakak", "saudara"],
+            correct: 0
+          },
+          {
+            question: "Contoh aturan wajib yang bersifat umum adalah . . . .",
+            options: ["kepemilikan KTP", "kepemilikan mobil", "kepemilikan harta", "kepemilikan anak"],
+            correct: 0
+          },
+          {
+            question: "Mengikuti upacara bendera di sekolah meningkatkan rasa . . . .",
+            options: ["persaudaraan", "kebangsaan", "kekeluargaan", "permusuhan"],
+            correct: 1
+          },
+          {
+            question: "Menjaga kebersihan lingkungan sekitar tempat tinggal adalah tanggung jawab . . . .",
+            options: ["setiap warga masyarakat", "orang tua", "tukang sampah", "anak-anak"],
+            correct: 0
+          },
+          {
+            question: "Contoh perbuatan melanggar aturan di kelas adalah . . . .",
+            options: ["mendengarkan ajaran guru", "duduk dengan rapi", "menyontek teman saat ulangan", "jajan di kantin"],
+            correct: 2
+          },
+          {
+            question: "Aturan adat hanya berlaku bagi . . . .",
+            options: ["masyarakat umum", "masyarakat tertentu", "masyarakat desa", "warga secara nasional"],
+            correct: 1
+          },
+          {
+            question: "Salah satu tujuan dibuatnya peraturan dalam kehidupan masyarakat adalah untuk . . . .",
+            options: ["mengekang kebebasan hidup seseorang dalam masyarakat", "membatasi seseorang dalam bergaul di tengah-tengah masyarakat", "mengatur sikap dan perilaku dalam kehidupan bermasyarakat", "memberikan hukuman kepada masyarakat yang bersalah"],
+            correct: 2
+          },
+          {
+            question: "Peraturan yang ada di papan pengumuman termasuk jenis aturan yang . . . .",
+            options: ["rapi", "ada hukumannya", "tertulis", "tidak tertulis"],
+            correct: 2
+          },
+          {
+            question: "Contoh aturan tertulis di sekolah adalah . . . .",
+            options: ["setiap siswa datang paling lambat 10 menit sebelum pelajaran", "setiap siswa memberi salam jika bertemu guru", "menjenguk bila ada teman yang sakit", "setiap siswa harus saling menghormati"],
+            correct: 0
+          },
+          {
+            question: "Setiap anak harus mengikuti upacara dengan tertib. Peraturan tersebut salah satu isi dari aturan di . . . .",
+            options: ["keluarga", "sekolah", "masyarakat", "lingkungan"],
+            correct: 1
+          },
+          {
+            question: "Salah satu aturan di lingkungan masyarakat adalah . . . .",
+            options: ["menengok teman yang sakit", "ketua RT bertanggung jawab tentang keamanan lingkungan", "setiap warga masyarakat wajib menjaga keamanan lingkungan", "keamanan lingkungan tanggung jawab petugas keamanan"],
+            correct: 2
+          },
+          {
+            question: "Bersikap sopan sebaiknya dilakukan di . . . .",
+            options: ["sekolah", "keluarga", "masyarakat", "setiap tempat"],
+            correct: 3
+          },
+          {
+            question: "Agar kegiatan belajar di sekolah berlangsung lancar dan nyaman, setiap siswa di sekolah harus . . . .",
+            options: ["mematuhi semua aturan di sekolah", "membuat aturan sendiri", "mempunyai aturan sendiri", "taat aturan kalau ada guru"],
+            correct: 0
+          },
+          {
+            question: "Untuk menjaga keamanan di masyarakat diadakan kegiatan . . . .",
+            options: ["kerja bakti", "rapat kampung", "arisan", "ronda malam"],
+            correct: 3
+          },
+          {
+            question: "Tamu yang bermalam wajib lapor ketua RT. Pernyataan tersebut termasuk isi peraturan . . . .",
+            options: ["rumah", "masyarakat", "keluarga", "sekolah"],
+            correct: 1
+          },
+          {
+            question: "Para siswa biasanya dilibatkan dalam pembuatan aturan . . . .",
+            options: ["kelas", "sekolah", "tertulis", "tidak tertulis"],
+            correct: 0
+          },
+          {
+            question: "Jika setiap warga masyarakat menaati aturan, maka kehidupan masyarakat akan . . . .",
+            options: ["indah", "tertib", "bahagia", "senang"],
+            correct: 1
+          },
+          {
+            question: "Kegiatan membersihkan lingkungan masyarakat biasanya dilakukan secara . . . .",
+            options: ["sendiri-sendiri", "sesuka hati", "bergiliran", "bersama-sama dan sukarela"],
+            correct: 3
+          },
+          {
+            question: "Berikut hal-hal yang boleh dibiasakan dalam kehidupan di lingkungan masyarakat, kecuali . . . .",
+            options: ["mengikuti kerja bakti di kampung", "memilih-milih dalam pergaulan", "ikut terlibat dalam kegiatan ronda malam", "menghadiri undangan rapat RT"],
+            correct: 1
+          },
+          {
+            question: "Salah satu hak anak adalah . . . .",
+            options: ["melaksanakan tugas sebagai anggota keluarga", "mendapatkan kesempatan pendidikan dan pengajaran", "membantu pekerjaan orang tua di rumah", "berpamitan dengan orang tua ketika akan pergi ke sekolah"],
+            correct: 1
+          },
+          {
+            question: "Di sekolah anak berperan sebagai pelajar. Salah satu hak yang didapatkan oleh seorang pelajar adalah . . . .",
+            options: ["mendapatkan pendidikan dan pengajaran di kelas", "datang sekolah tepat pada waktunya", "membayar pendidikan sekolah", "belajar dengan tekun dan giat"],
+            correct: 0
+          },
+          {
+            question: "Setiap anak memiliki kewajibannya masing-masing. Salah satu kewajiban anak di rumah adalah . . . .",
+            options: ["mendapatkan kasih sayang", "mendengarkan penjelasan guru", "menggunakan seragam sekolah sesuai ketentuan", "mematuhi nasihat dari kedua orang tua"],
+            correct: 3
+          },
+          {
+            question: "Anak saat berada di sekolah, maka ia menjadi warga sekolah. Contoh kewajiban siswa di sekolah yaitu . . . .",
+            options: ["mendapat suasana yang nyaman", "mengerjakan tugas dari guru", "memperoleh pengajaran dari guru", "bertanya kepada guru jika masih belum paham"],
+            correct: 1
+          },
+          {
+            question: "Contoh hak anak di rumah adalah . . . .",
+            options: ["mendapatkan kasih sayang dari orang tua", "mematuhi nasihat orang tua", "menghormati orang tua", "mencari nafkah"],
+            correct: 0
+          },
+          {
+            question: "Setelah menyelesaikan tugas dan mengumpulkannya, maka hak siswa yang harus dipenuhi adalah . . . .",
+            options: ["mendapatkan nilai dari guru", "mengerjakan tugas dari guru", "memperoleh teguran dari guru", "mendapatkan hukuman"],
+            correct: 0
+          },
+          {
+            question: "Contoh pelaksanaan kewajiban dalam menjaga kebersihan di lingkungan sekolah, yaitu . . . .",
+            options: ["menyuruh teman agar membersihkan kelas", "membantu teman membersihkan kelas meskipun bukan jadwal piket", "menyuruh petugas piket agar memungut sampah", "mengerjakan pekerjaan rumah"],
+            correct: 1
+          },
+          {
+            question: "Santi merupakan salah satu siswa yang pandai di sekolahnya. Suatu hari ia ditunjuk oleh pihak sekolah untuk mengikuti lomba matematika di tingkat kecamatan, namun ia belum paham tentang beberapa rumus bangun datar. Saran yang tepat untuk Santi supaya ia dapat menerima haknya di sekolah adalah menyarankan Santi agar . . . .",
+            options: ["berani meminta guru di sekolah untuk mengajarinya secara khusus", "berani mundur mengikuti lomba itu karena belum persiapan", "ia belajar siang malam selama sebulan penuh", "berani membawa sontekan ketika lomba di tingkat kecamatan"],
+            correct: 0
+          },
+          {
+            question: "Panji merupakan siswa kelas 4 SD. Dalam kesehariannya, Panji sering terlambat masuk sekolah karena bangun kesiangan. Saran yang tepat untuk Panji agar ia bisa melaksanakan kewajibannya di sekolah adalah sebaiknya Panji . . . .",
+            options: ["tidur di sekolah saja agar nantinya bisa dibangunkan temannya", "tidak usah tidur ketika malam hari", "memasang alarm di kamarnya agar mudah terbangun", "meminta gurunya agar jam masuk sekolah diganti"],
+            correct: 2
+          }
+        ]
+      },
+      "Bahasa Indonesia": {
+        "Bab 1: Sudah Besar": [
+          {
+            question: "Ketika kita membaca kamus atau ensiklopedia, teknik membaca yang tepat digunakan adalah....",
+            options: ["membaca nyaring", "membaca pemahaman", "membaca tepat", "membaca memindai"],
+            correct: 3
+          },
+          {
+            question: "Sebuah kalimat yang lengkap harus memiliki unsur . . .",
+            options: ["subjek dan objek saja", "objek dan keterangan", "subjek, predikat, objek, dan keterangan", "predikat dan objek"],
+            correct: 2
+          },
+          {
+            question: "Kiki memakai baju Lala setelah pulang sekolah. Objek pada kalimat tersebut adalah...",
+            options: ["Kiki", "baju", "memakai", "pulang"],
+            correct: 1
+          },
+          {
+            question: "Contoh kalimat transitif adalah...",
+            options: ["Ratih membuat kue.", "Janis menangis terharu.", "Marta berjalan dengan riang.", "Levi melangkah maju."],
+            correct: 0
+          },
+          {
+            question: "Kalimat yang didalamnya memerlukan objek disebut kalimat ...",
+            options: ["sempurna", "transitif", "aktif", "intransitif"],
+            correct: 1
+          },
+          {
+            question: "Daftar kata istilah dalam kamus atau ensiklopédia disusun berdasarkan . . . .",
+            options: ["urutan abjad", "arti / maknanya", "pemakaian katanya", "kedudukan katanya"],
+            correct: 0
+          },
+          {
+            question: "Urutan kata yang sesuai abjad adalah . . . .",
+            options: ["nutrisi, giri, zat", "batang, daun, pohon", "ceramah, sopan, rapi", "padat, cair, pas"],
+            correct: 1
+          },
+          {
+            question: "Teknik membaca untuk mencari informasi secara detail sering disebut sebagai teknik membaca....",
+            options: ["sekilas", "singkat", "intensif", "cepat"],
+            correct: 2
+          },
+          {
+            question: "Yuni menangis. Kalimat tersebut adalah contoh kalimat…",
+            options: ["Sempurna", "transitif", "aktif", "intransitif"],
+            correct: 3
+          },
+          {
+            question: "Perhatikan kalimat berikut! Kakak membuat kue di dapur. \"di dapur\" pada kalimat tersebut berkedudukan sebagai....",
+            options: ["subjek", "objek", "pelengkap", "keterangan"],
+            correct: 3
+          },
+          {
+            question: "Perhatikan kalimat rumpang berikut! Amira membuat [...] bersama ibu. kata yang tepat untuk melengkapi kalimat tersebut adalah ....",
+            options: ["kue", "masak", "bersama", "dengan"],
+            correct: 0
+          },
+          {
+            question: "Perhatikan kalimat rumpang berikut! Rudi sangat pandai [...] sepeda. Kata yang tepat untuk melengkapi kalimat tersebut adalah ......",
+            options: ["membuat", "membawa", "memperbaiki", "membuang"],
+            correct: 2
+          },
+          {
+            question: "Perhatikan kalimat rumpang berikut! Laila bersandar di tembok. Kalimat yang sejenis dengan kalimat tersebut adalah....",
+            options: ["Lala menyiram bunga.", "Nanda mengambil baju.", "Alika berkebun di halaman.", "Dafi meminum kopi."],
+            correct: 2
+          },
+          {
+            question: "Hari Minggu siang, Om Farid sudah menunggu di teras rumahnya. Begitu mobil kijang papa berhenti di depan rumah, Nia langsung keluar dari dalam dan menuju teras. Papa dan mama hanya menggeleng melihat kelakuan putri tunggal mereka. Setelah mencium tangan Om Farid, Nia menghambur ke dalam rumah. Dia tidak sabar ingin melihat sepupu barunya. Di pelukannya, ada sebuah boneka panda. Nia akan memberikan boneka itu untuk sepupu barunya. Nia akan memberi … sebagai hadiah untuk sepupunya.",
+            options: ["mainan", "baju baru", "boneka panda", "boneka barbie"],
+            correct: 2
+          },
+          {
+            question: "\"Tapi, baju ini pas untukku\". Kiki mengelak, \"Pasti sudah kekecilan untuk Kak Lala\". Kata mengelak memiliki arti...",
+            options: ["berbohong", "menghindari tanggung jawab", "kabur", "memohon"],
+            correct: 1
+          },
+          {
+            question: "Berat badannya menurun drastis setelah demam selama seminggu. Makna kata \"drastis\" adalah ....",
+            options: ["lambat", "keras", "pesat", "normal"],
+            correct: 2
+          },
+          {
+            question: "Hal yang dapat kamu lakukan jika temanmu mengalami gejala fobia, kecuali . . . .",
+            options: ["memeluknya", "mengajaknya menjauh dari benda yang membuatnya takut", "mengajaknya bermain", "mengalihkan perhatiannya ke hal lain"],
+            correct: 0
+          },
+          {
+            question: "Fobia terhadap guntur dan kilat disebut . . . .",
+            options: ["Ofidiofobia", "Koulrofobia", "Arakhnofobia", "Astrafobia"],
+            correct: 3
+          },
+          {
+            question: "Ketakutan berlebihan terhadap benda atau keadaan tertentu yang dapat menghambat kehidupan penderitanya disebut…",
+            options: ["fobia", "konsultasi", "terapi", "patut"],
+            correct: 0
+          },
+          {
+            question: "Contoh kalimat pembuka dalam surat adalah . . . .",
+            options: ["Dumai, 23 Agustus 2025", "Dari teman lamamu, sinta", "Apa kabar, sita? Semoga sehat selalu", "Sekian dulu ya, kutunggu balasanmu."],
+            correct: 2
+          }
+        ],
+        "Bab 2: Di Bawah Atap": [
+          {
+            question: "Lina menyanyikan lagu kemerdekaan. Pola kalimat tersebut adalah.....",
+            options: ["S-P-O", "S-P", "S-P-K", "S-P-O-K"],
+            correct: 0
+          },
+          {
+            question: "Yahya menyiram tanaman hias di teras. Pada kalimat tersebut, predikat ditunjukkan oleh....",
+            options: ["Yahya", "Menyiram", "tanaman hias", "di teras"],
+            correct: 1
+          },
+          {
+            question: "Para penebang liar itu menggunduli hutan. Awalan me pada kata menggunduli mempunyai makna....",
+            options: ["melakukan tindakan seperti kata dasar", "membuat jadi", "melakukan dengan alat", "dengan cara mengumpulkan"],
+            correct: 0
+          },
+          {
+            question: "Awalan me- jika diikuti dengan kata dasar yang berawalan dengan huruf c, d, j, t, z akan berubah menjadi....",
+            options: ["Menye", "mem-", "men-", "meng-"],
+            correct: 2
+          },
+          {
+            question: "Perhatikan daftar kata berikut! (1) tanggal (2) teras (3) jarak (4) kotak. Kata yang berhomonim ditunjukkan oleh nomor.",
+            options: ["(1) dan (2)", "(1) dan (4)", "(1) dan (3)", "(3) dan (4)"],
+            correct: 2
+          },
+          {
+            question: "Rania mesapu halaman rumahnya setiap pagi. Perbaikan kata mesapu yang tepat adalah....",
+            options: ["Mensapu", "Menyapu", "menyesapu", "menyasapu"],
+            correct: 1
+          },
+          {
+            question: "Alma membuat kue. [...] Cahya hanya duduk di kursi. Kata hubung yang tepat untuk melengkapi kalimat rumpang tersebut adalah....",
+            options: ["Sedangkan", "Sebab", "ketika", "sehingga"],
+            correct: 0
+          },
+          {
+            question: "Kalimat yang mengandung kata berimbuhan me- adalah....",
+            options: ["Arman membuka kado ulang tahunnya.", "Lala minum susu cokelat.", "Nania sedang bermain.", "Di depan ada dua meja tamu."],
+            correct: 0
+          },
+          {
+            question: "Cermatilah kalimat tunggal berikut! (1) Juli menyiram tanaman. (2) Juli menyapu halaman. Bentuk kalimat majemuk yang tepat dari dua kalimat tersebut adalah.....",
+            options: ["Juli menyapu halaman karena menyiram tanaman.", "Juli menyiram tanaman, tetapi menyapu halaman.", "Juli menyapu halaman dan menyiram tanaman.", "Juli menyapu halaman atau menyiram tanaman."],
+            correct: 2
+          },
+          {
+            question: "Kalimat berikut yang mempunyai pola S-P-O adalah....",
+            options: ["toko itu tersedia alat-alat listrik.", "Arya memperbaiki sepeda.", "Indah menyanyi di panggung.", "Reza memancing di danau."],
+            correct: 1
+          },
+          {
+            question: "Kalimat berikut yang mempunyai pola S-P-O-K adalah....",
+            options: ["Fadli membeli biskuit di swalayan.", "Ayah memperbaiki motor.", "Tata membuat kue.", "Reza memancing di danau."],
+            correct: 0
+          },
+          {
+            question: "Perhatikan kalimat di bawah ini! \"Tapi...baju ini pas untukku.\" Kiki mengelak. \"Pasti sudah kekecilan untuk Kak Lala.\" Arti kata mengelak adalah....",
+            options: ["berbohong", "menghindar", "menghindar untuk melepas tanggung jawab", "memohon"],
+            correct: 2
+          },
+          {
+            question: "(1) Niko menyalakan AC. (2) AC tidak dapat menyala. Kedua kalimat tersebut dapat digabungkan menjadi kalimat majemuk apabila dihubungkan dengan kata......",
+            options: ["Karena", "Tetapi", "dan", "kemudian"],
+            correct: 1
+          },
+          {
+            question: "Vera suka sekali makan kue, tetapi badannya tetap kurus. Kalimat majemuk tersebut mengandung konjungsi.....",
+            options: ["Penambahan", "Pilihan", "urutan waktu", "pertentangan"],
+            correct: 3
+          },
+          {
+            question: "Rangga sedang menyemir sepatu hitam. Makna awalan me- pada kata bercetak miring adalah....",
+            options: ["menghasilkan sesuatu", "memberi atau membubuhi", "melakukan pekerjaan", "mengeluarkan atau menampilkan"],
+            correct: 1
+          },
+          {
+            question: "Contoh penggunaan awalan me- yang benar adalah pada kata....",
+            options: ["Mensapu", "Meminjam", "mengkayuh", "metimpa"],
+            correct: 1
+          },
+          {
+            question: "Kalimat berikut yang mempunyai pola S-P-O adalah....",
+            options: ["Di lapangan pangan ada pertandingan voli", "Bu Sari memanggang ayam.", "Paman memancing di waduk.", "Karla menangis tersedu-sedu."],
+            correct: 1
+          },
+          {
+            question: "Amelia menari di panggung seni sekolah. Kalimat tersebut mengandung keterangan...",
+            options: ["Tempat", "Waktu", "tujuan", "cara"],
+            correct: 0
+          },
+          {
+            question: "Pemandangan Kota Bandung tampak indah, meskipun hujan gerimis. Kata gerimis pada kalimat tersebut memiliki makna...",
+            options: ["hujan deras", "hujan badai", "hujan rintik-rintik", "mendung"],
+            correct: 2
+          },
+          {
+            question: "Dari tanaman berbunga ungu di pojok kiri sampai pohon mangga besar di kanan, semua disiram Tigor. Tigor melakukannya secara sistematis agar tidak ada yang terlewat. Kata sistematis memiliki makna....",
+            options: ["dengan cara mempermudah", "dengan cara semrawut", "dengan cara yang acak", "dengan cara yang teratur"],
+            correct: 3
+          },
+          {
+            question: "Kata 1: Andika bisa membuat kue bolu. Kata 2: Bisa ular kobra sangat berbahaya. Berdasarkan kedua kalimat tersebut, kata bisa termasuk kata.....",
+            options: ["heteronim", "homonim", "berimbuhan", "kerja"],
+            correct: 1
+          },
+          {
+            question: "Apabila kata tarik diberi awalan 'me-', maka kata berimbuhannya menjadi....",
+            options: ["metarik", "mentarik", "menarik", "mengtarik"],
+            correct: 2
+          },
+          {
+            question: "Mahendra melihat vampir di televisi. Kata yang termasuk objek pada kalimat di atas adalah....",
+            options: ["mahendra", "melihat", "vampir", "televisi"],
+            correct: 2
+          },
+          {
+            question: "Kalimat 1: Dona membuka pintu gerbang rumah. Kalimat 2: Anjing tetangga memasuki rumah. Konjungsi (kata hubung) yang tepat untuk menggabungkan dua kalimat di atas menjadi satu kalimat majemuk yaitu....",
+            options: ["sehingga", "dan", "tetapi", "maka"],
+            correct: 0
+          },
+          {
+            question: "Adit meniup terompet saat perayaan tahun baru. Kata meniup berasal dari kata dasar....",
+            options: ["tiup", "niup", "siup", "meniupkan"],
+            correct: 0
+          }
+        ],
+        "Bab 3: Lihat Sekitar": [
+          {
+            question: "Lampu lalu lintas yang berguna untuk memberi petunjuk kepada pemakai jalan untuk berhati-hati berwarna . . . .",
+            options: ["putih", "merah", "kuning", "hijau"],
+            correct: 2
+          },
+          {
+            question: "Kalimat berikut yang menggunakan tanda koma dengan tepat adalah . . . .",
+            options: ["Ruang baca, dan ruang rapat berada di lantai tiga", "Bayu, Indra, dan Jojo pergi ke pantai", "Bu Sulis, berangkat ke kantor pukul 08.00", "Karena kesiangan, Olga terlambat, tiba di sekolah"],
+            correct: 1
+          },
+          {
+            question: "Sekolah mendorong siswanya agar gemar membaca. Lawan kata gemar adalah . . . .",
+            options: ["senang sekali", "giat sekali", "malas sekali", "ramai sekali"],
+            correct: 2
+          },
+          {
+            question: "Dani membunyikan bel sepedanya, Bang Darwo membunyikan klakson sepeda motornya. Makna kata klakson pada kalimat di atas yaitu.....",
+            options: ["topi pelindung kepala yang dibuat dari bahan yang tahan benturan", "lampu berwarna merah, kuning, dan hijau yang dipasang di perempatan jalan", "alat yang dibunyikan dengan listrik pada kendaraan bermotor", "cakram yang dapat menghentikan kecepatan sepeda motor"],
+            correct: 2
+          },
+          {
+            question: "Apabila kata cermin diberi awalan 'ber-', maka kata berimbuhannya menjadi...",
+            options: ["bercermin", "bercemin", "becermin", "bercerminkan"],
+            correct: 0
+          },
+          {
+            question: "Kita dapat berlayar ke mana saja selama cuaca mendukung. Pada kamus, kata berlayar dapat kita cari pada kata . . . .",
+            options: ["layarkan", "layar", "berdayar", "pelayaran"],
+            correct: 1
+          },
+          {
+            question: "Contoh pernyataan persetujuan adalah . . . .",
+            options: ["Pendapat itu tidak sesuai", "Menurut kami, rambu lalu lintas harus diperbaiki secara berkala.", "Saya sependapat bahwa pengguna jalan wajib menaati rambu lalu lintas", "Saya cukup sependapat"],
+            correct: 2
+          },
+          {
+            question: "Menurut saya, salah satu faktor rendahnya minat membaca adalah kurangnya motivasi. Kalimat tersebut berisi . . . .",
+            options: ["ajakan", "sanggahan", "argumen", "perintah"],
+            correct: 2
+          },
+          {
+            question: "Maura dan Ita hanya bisa bertatapan saat keduanya terkunci di ruang UKS. Imbuhan ber-an pada kata bertatapan mempunyai makna . . . .",
+            options: ["memiliki", "melakukan", "saling", "mendapatkan"],
+            correct: 2
+          },
+          {
+            question: "Badu berusaha sekuat tenaga untuk memenangkan lomba lari tahun ini. Awalan ber- pada kalimat tersebut dimaknai sebagai",
+            options: ["menyatakan jumlah", "melakukan perbuatan mengenai diri sendiri", "melakukan tindakan", "berada dalam keadaan"],
+            correct: 2
+          },
+          {
+            question: "Tempat yang digunakan orang untuk membaca dan meminjam buku adalah . . . .",
+            options: ["laboratorium", "perpustakaan", "koperasi", "toko buku"],
+            correct: 1
+          },
+          {
+            question: "Berikut beberapa ungkapan yang digunakan saat berargumentasi, kecuali . . . .",
+            options: ["menurut pendapatku", "saya kurang setuju, menurut saya", "aku sependapat denganmu, karena", "jagalah tindakan kita"],
+            correct: 3
+          },
+          {
+            question: "Kalimat berikut mengandung kata berimbuhan ber-, kecuali . . . .",
+            options: ["Paman Dodi bekerja di kantor pemerintah kota", "Zeva dan Anya belajar menari tradisional dan modern", "Ibu Sri membeli beras sebanyak 20 kg.", "Kakakku berlibur dengan teman-teman sekolahnya."],
+            correct: 2
+          },
+          {
+            question: "Kemarin kami bersepeda bersama-sama. Awalan ber- pada kata yang dicetak miring memiliki makna . . . .",
+            options: ["melakukan kegiatan", "himpunan", "memiliki", "mengerjakan"],
+            correct: 0
+          },
+          {
+            question: "Tiara (santai) di teras sambil minum teh. Bentuk kata dalam kurung yang tepat adalah . . . .",
+            options: ["bersantai", "menyantai", "tersantai", "bersantaikan"],
+            correct: 0
+          },
+          {
+            question: "Perhatikan kata-kata berikut! (1) bersayap (2) berlarut (3) berbadan (4) berburu. Awalan ber yang bermakna memiliki ditunjukkan oleh nomor . . . .",
+            options: ["(1) dan (2)", "(2) dan (4)", "(1) dan (3)", "(3) dan (4)"],
+            correct: 2
+          },
+          {
+            question: "Contoh kalimat deskripsi yang tepat adalah . . . .",
+            options: ["Kayla membeli buku memasak", "Lapangan sekolahku luas dan bersih. Rumputnya hijau dan terawat.", "Ovi menangis saat mendengar kabar itu", "Vera berlibur selama tiga hari."],
+            correct: 1
+          },
+          {
+            question: "Kalimat yang menggunakan awalan ber- dengan makna 'berada dalam keadaan' adalah . . . .",
+            options: ["Anak-anak bermain di halaman", "Ayah berdiri di depan rumah", "Kakak belajar matematika", "Adik berlari mengejar kucing"],
+            correct: 1
+          },
+          {
+            question: "Kata yang tepat untuk melengkapi kalimat 'Kami ... buku di perpustakaan sekolah' adalah . . . .",
+            options: ["meminjam", "meminjamkan", "dipinjam", "terpinjam"],
+            correct: 0
+          },
+          {
+            question: "Kalimat yang menunjukkan pernyataan sanggahan adalah . . . .",
+            options: ["Saya setuju dengan pendapat tersebut", "Menurut saya, ide itu sangat bagus", "Saya kurang sependapat dengan usulan itu", "Pendapat Anda benar sekali"],
+            correct: 2
+          }
+        ],
+        "Bab 4: Meliuk dan Menerjang": [
+          {
+            question: "Tarian itu menghipnotis penonton. Kalimat tersebut mengandung majas . . . .",
+            options: ["Metafora", "Ironi", "Personifikasi", "Litotes"],
+            correct: 2
+          },
+          {
+            question: "( . . . . ) jadwal ulangan semester? Kata tanya yang tepat untuk melengkapi kalimat di atas adalah......",
+            options: ["Kapan", "Mengapa", "Siapa", "Berapa"],
+            correct: 0
+          },
+          {
+            question: "Langkah pertama ketika akan melakukan wawancara adalah.....",
+            options: ["Menentukan narasumber", "Membuat daftar pertanyaan", "Menentukan tema atau topik wawancara", "Membuat laporan hasil wawancara"],
+            correct: 2
+          },
+          {
+            question: "Mereka mengungsi setelah rumahnya roboh akibat gempa bumi kemarin malam. Kalimat tanya yang tepat untuk jawaban tersebut adalah.....",
+            options: ["Mengapa mereka mengungsi?", "Di mana mereka mengungsi?", "Kapan mereka mengungsi?", "Bagaimana mereka mengungsi?"],
+            correct: 0
+          },
+          {
+            question: "Rita : mengapa bajumu kotor?\nFani : Aku jatuh dari sepeda.\nRita: [...]\nFani : Jalan yang kulewati licin.\nKalimat yang tepat untuk melengkapi percakapan tersebut adalah...",
+            options: ["Di mana kamu jatuh?", "Mengapa jalannya licin?", "Mengapa kamu jatuh?", "Siapa yang menolong kamu?"],
+            correct: 2
+          },
+          {
+            question: "A : ( . . . . )\nB : \"Karena saya menyukai catur. Ayah saya suka mengajari saya bermain catur dahulu\"\nPertanyaan yang tepat berdasarkan jawaban narasumber tersebut adalah . . . .",
+            options: ["\"Di mana Kakak berlatih catur?\"", "\"Mengapa Kakak menekuni catur?\"", "\"Berapa gaji Kakak sebulan?\"", "\"Bagaimana cara Kakak berlatih?\""],
+            correct: 1
+          },
+          {
+            question: "Pramesti dapat memenangkan lomba tari gambyong karena rajin berlatih. Aspek yang tidak terdapat dalam kalimat tersebut adalah......",
+            options: ["Siapa", "Mengapa", "Apa", "Bagaimana"],
+            correct: 3
+          },
+          {
+            question: "Saat mendengarkan hasil wawancara, kita perlu mencatat.....",
+            options: ["Semua penjelasan", "Semua keterangan", "pokok-pokok pembicaraan", "kata-kata pembuka"],
+            correct: 2
+          },
+          {
+            question: "pengungsi-ditampung-para-balai desa-di\nSusunan kalimat yang benar dari kata acak di atas adalah . . . .",
+            options: ["Ditampung di pengungsi para balai desa", "Di pengungsi para balai desa ditampung.", "Balai desa ditampung di para pengungsi", "Para pengungsi ditampung di balai desa."],
+            correct: 3
+          },
+          {
+            question: "(...) tarian ini disebut sebagai tari perang? Kata tanya yang tepat untuk pertanyaan wawancara tersebut adalah . . . .",
+            options: ["Siapa", "Di mana", "Bagaimana", "Mengapa"],
+            correct: 3
+          },
+          {
+            question: "Angin sore itu bertiup perlahan, seolah membelai rambutku. Kalimat tersebut mengandung majas . . . .",
+            options: ["Metafora", "Ironi", "Personifikasi", "Litotes"],
+            correct: 2
+          },
+          {
+            question: "Kalimat berikut bermajas personifikasi, kecuali...",
+            options: ["Prestasi penyanyi itu sedang naik daun.", "Pentas drama itu mampu membangkitkan suasana.", "Ibu membeli rangkaian bunga mawar.", "Ucapannya membuat hening seluruh ruangan."],
+            correct: 2
+          },
+          {
+            question: "( . . . . ) para penari harus bergerak sesuai iringan tari? Kata tanya yang tepat untuk melengkapi kalimat tersebut adalah",
+            options: ["Siapa", "Bagaimana", "Di mana", "Mengapa"],
+            correct: 3
+          },
+          {
+            question: "minyak-pencemaran tumpahan-lingkungan-menimbulkan.\nSusunan kalimat yang benar dari kata acak di atas adalah",
+            options: ["Pencemaran minyak menimbulkan tumpahan lingkungan.", "pencemaran lingkungan menimbulkan minyak tumpahan.", "tumpahan lingkungan menimbulkan pencemaran lingkungan.", "Tumpahan minyak menimbulkan pencemaran lingkungan."],
+            correct: 3
+          },
+          {
+            question: "Di mana pertunjukan wayang tersebut digelar? Jawaban yang tepat atas pertanyaan tersebut berhubungan dengan . . . .",
+            options: ["Benda", "nama orang", "Tempat kejadian", "Waktu kejadian"],
+            correct: 2
+          },
+          {
+            question: "(...) ibu menanam bunga mawar? Kata tanya yang tidak tepat untuk melengkapi kalimat di atas adalah . . . .",
+            options: ["Di mana", "Mengapa", "Berapa", "Siapa"],
+            correct: 0
+          },
+          {
+            question: "(...) tarian ini disebut sebagai tari simbol perdamaian? Kata tanya yang tepat untuk pertanyaan wawancara tersebut adalah . . . .",
+            options: ["Siapa", "Di mana", "Bagaimana", "Mengapa"],
+            correct: 3
+          },
+          {
+            question: "Adit akan bertanya kepada Pak Anton terkait cara menanam jagung. Pak Anton berperan sebagai....",
+            options: ["pewawancara", "narasumber", "reporter", "panelis"],
+            correct: 1
+          },
+          {
+            question: "Banu ditugaskan Ibu Guru untuk mewawancari seniman lokal. Berikut ini yang harus disiapkan oleh Banu sebelum melaksanakan wawancara yaitu...",
+            options: ["daftar pertanyaan", "daftar jawaban", "alat pemutar rekaman", "laporan hasil wawancara"],
+            correct: 0
+          },
+          {
+            question: "Berikut ini yang bukan termasuk kata tanya adalah....",
+            options: ["Kapan", "Mengapa", "Karena", "Bagaimana"],
+            correct: 2
+          }
+        ]
+      },
+      "IPAS": {
+        "Bab 1: Energi": [
+        {
+          question: "Energi listrik pada radio diubah menjadi energi . . . .",
+          options: ["panas", "bunyi", "cahaya", "gerak"],
+          correct: 1
+        },
+        {
+          question: "Alat berikut yang mengalami perubahan bentuk energi listrik menjadi energi panas, yaitu",
+          options: ["blender", "kulkas", "solder", "lampu"],
+          correct: 2
+        },
+        {
+          question: "Panel surya dapat mengubah energi cahaya menjadi energi . . . .",
+          options: ["gerak", "panas", "listrik", "pegas"],
+          correct: 2
+        },
+        {
+          question: "Sumber energi panas terbesar di bumi adalah",
+          options: ["batu bara", "bulan", "minyak bumi", "matahari"],
+          correct: 3
+        },
+        {
+          question: "Energi yang tersimpan pada benda disebut energi....",
+          options: ["mekanik", "sampingan", "potensial", "kinetik"],
+          correct: 2
+        },
+        {
+          question: "Sebelum berangkat sekolah, Annisa sarapan dengan nasi dan sayur bayam. Di dalam nasi dan sayur bayam terkandung energi....",
+          options: ["gerak", "cahaya", "listrik", "kimia"],
+          correct: 3
+        },
+        {
+          question: "Berikut ini yang termasuk sumber energi kimia, kecuali.....",
+          options: ["baterai", "makanan", "api", "bensin"],
+          correct: 2
+        },
+        {
+          question: "Asap kendaraan merupakan bentuk energi yang terbuang yang berbentuk energi....",
+          options: ["kimia", "bunyi", "cahaya", "panas"],
+          correct: 3
+        },
+        {
+          question: "Perubahan bentuk energi pada busur panah yang ditarik kemudian dilepaskan adalah",
+          options: ["energi pegas menjadi energi potensial", "energi pegas menjadi energi panas", "energi pegas menjadi energi kinetik", "energi pegas menjadi energi kimia"],
+          correct: 2
+        },
+        {
+          question: "Perubahan energi yang terjadi pada buah kelapa yang jatuh dari atas pohon adalah . . . .",
+          options: ["energi kinetik menjadi energi gravitasi", "energi gravitasi menjadi energi kinetik", "energi gravitasi menjadi energi pegas", "energi pegas menjadi energi kinetik"],
+          correct: 1
+        },
+        {
+          question: "Energi berikut yang tidak digunakan untuk menggerakkan generator adalah  . . . .",
+          options: ["Angin", "Panas", "Bunyi", "Air"],
+          correct: 2
+        },
+        {
+          question: "Generator yang digerakkan turbin menghasilkan energi . . . . .",
+          options: ["panas", "gerak", "mekanik", "listrik"],
+          correct: 3
+        },
+        {
+          question: "Energi potensial gravitasi yang dimiliki benda akan semakin besar apabila.....",
+          options: ["benda berada di tempat yang rendah", "benda memiliki massa yang besar", "benda memiliki massa yang kecil", "benda terkena hambatan udara yang besar"],
+          correct: 1
+        },
+        {
+          question: "Energi listrik pada handphone diubah menjadi energi",
+          options: ["panas dan cahaya", "bunyi dan gerak", "bunyi dan cahaya", "cahaya dan gerak"],
+          correct: 2
+        },
+        {
+          question: "Pada saat menyalakan televisi, kamu bisa melihat gambar orang tampak nyata. Hal ini dikarenakan . . . .",
+          options: ["adanya perubahan dari energi listrik menjadi bunyi", "adanya perubahan dari energi listrik menjadi energi kimia", "adanya perubahan energi listrik menjadi energi cahaya", "adanya perubahan energi bunyi menjadi energi cahaya"],
+          correct: 2
+        },
+        {
+          question: "Proses pembuatan makanan pada tumbuhan disebut...",
+          options: ["Radiasi", "Fermentasi", "Kemosintesis", "fotosintesis"],
+          correct: 3
+        },
+        {
+          question: "Organ pada tumbuhan yang berfungsi sebagai tempat terjadinya fotosintesis adalah",
+          options: ["akar", "daun", "batang", "bunga"],
+          correct: 1
+        },
+        {
+          question: "Zat warna pada tumbuhan yang membantu menangkap cahaya matahari untuk sumber energi fotosintesis adalah....",
+          options: ["Karoten", "Klorofil", "Antosianin", "xantofil"],
+          correct: 1
+        },
+        {
+          question: "Berikut yang bukan bahan yang dibutuhkan untuk fotosintesis, yaitu....",
+          options: ["oksigen", "karbon dioksida", "air", "cahaya matahari"],
+          correct: 0
+        },
+        {
+          question: "Karbohidrat yang dihasilkan dalam proses fotosintesis digunakan untuk . . . .",
+          options: ["disimpan di dalam daun", "diuapkan ke atmosfer", "bernapas pada manusia dan hewan", "pertumbuhan dan perkembangan tumbuhan"],
+          correct: 3
+        }
+      ],
+      "Bab 2: Gaya": [
+        {
+          question: "Plastisin dapat diubah bentuk, hal ini membuktikan bahwa gaya dapat...",
+          options: ["Mengubah bentuk benda", "Mengubah arah benda", "Mengubah benda diam menjadi bergerak", "Mengubah benda bergerak menjadi diam"],
+          correct: 0
+        },
+        {
+          question: "Riko menendang bola ke arah lawan, hal ini membuktikan bahwa gaya dapat...",
+          options: ["Mengubah bentuk benda", "Mengubah arah benda", "Mengubah benda diam menjadi bergerak", "Mengubah benda bergerak menjadi diam"],
+          correct: 2
+        },
+        {
+          question: "Saat dua benda saling bersentuhan dan bergerak berbeda arah, maka benda tersebut terjadi gaya...",
+          options: ["Gravitasi", "Pegas", "Gesek", "Otot"],
+          correct: 2
+        },
+        {
+          question: "Semakin kasar permukaan benda yang saling bersentuhan, maka gaya gesek semakin...",
+          options: ["Halus", "Kecil", "Jauh", "Besar"],
+          correct: 3
+        },
+        {
+          question: "Contoh kegiatan yang melibatkan gaya otot dan gaya pegas adalah...",
+          options: ["Doni bermain ketapel", "Rita bermain boneka", "Josi bermain tarik tambang", "Budi menendang bola"],
+          correct: 0
+        },
+        {
+          question: "Benda yang dapat ditarik oleh magnet disebut benda....",
+          options: ["Non magnetis", "Elektronik", "Magnetis", "Magnet"],
+          correct: 2
+        },
+        {
+          question: "Contoh benda non magnetis adalah...",
+          options: ["Besi", "Baja", "Plastik", "Peniti"],
+          correct: 2
+        },
+        {
+          question: "Buah selalu jatuh ke tanah, hal tersebut membuktikan adanya gaya....",
+          options: ["Gravitasi", "Gesek", "Tarik", "Magnet"],
+          correct: 0
+        },
+        {
+          question: "Satuan gaya adalah ...",
+          options: ["Newton", "Isaac", "Kg", "Liter"],
+          correct: 0
+        },
+        {
+          question: "Gaya gesekan dapat diperkecil dengan memberi...",
+          options: ["Gaya", "Pasir", "Pelumas", "Serbuk kayu"],
+          correct: 2
+        },
+        {
+          question: "Benda yang bersifat elastis memiliki gaya...",
+          options: ["Otot", "listrik", "pegas", "gravitasi"],
+          correct: 2
+        },
+        {
+          question: "Apabila dua kutub magnet saling berlainan jenis didekatkan, maka magnet akan ...",
+          options: ["Diam", "bergesekan", "tarik menarik", "tolak menolak"],
+          correct: 2
+        },
+        {
+          question: "Jeni menarik ketapel dan kemudian melepaskannya. Setelah batu terlontar jauh, maka karet ketapel akan...",
+          options: ["diam seperti saat ditarik", "kembali ke bentuk awal", "semakin memanjang", "putus menjadi dua bagian"],
+          correct: 1
+        },
+        {
+          question: "Berikut ini salah satu pemanfaatan pegas dalam kehidupan sehari-hari...",
+          options: ["membuka tutup pintu kulkas", "buah mangga jatuh dari pohonnya", "timbangan yang digunakan nelayan", "petani membajak sawah dengan traktor"],
+          correct: 2
+        },
+        {
+          question: "Gaya dapat mengubah arah gerak benda, hal tersebut terlihat pada kegiatan...",
+          options: ["tanah liat dapat dibentuk gerabah", "mendorong gerobak", "menimba air di sumur", "anak memanah ke arah sasaran"],
+          correct: 3
+        },
+        {
+          question: "Interaksi pada benda dalam bentuk tarikan atau dorongan disebut ... .",
+          options: ["Gaya", "Aksi", "Reaksi", "Semua benar"],
+          correct: 0
+        },
+        {
+          question: "Berikut ini kegiatan yang termasuk pemanfaatan gaya otot adalah ... .",
+          options: ["Menggunakan kompas untuk menunjukan arah", "Mengangkat meja menggunakan tangan", "Ban sepeda dibuat motif kasar", "Trampoling untuk meloncat"],
+          correct: 1
+        },
+        {
+          question: "Rasya sedang mengendarai sepeda dijalan menanjak. Saat dia turun dari tanjakan, sepedanya melaju sangat cepat. Untuk mengurangi kecepatan sepedanya rasya menarik gagang rem. berdasarkan ilustrasi tersebut gaya yang digunakan adalah ... .",
+          options: ["gaya otot", "gaya magnet", "gaya gesek", "gaya pegas"],
+          correct: 2
+        },
+        {
+          question: "Zidan sedang memanen buah mangga dikebun ayah. Saat dia memanen tidak sengaja buah mangga jatuh mengenai kepalanya. Peristiwa jatuhnya mangga dari atas kebawah terjadi karena adanya ... .",
+          options: ["Gaya otot", "Gaya gravitasi", "Gaya magnet", "Gaya gesek"],
+          correct: 1
+        },
+        {
+          question: "Mengangkat lemari akan menjadi ringan jika memanfaatkan konsep gaya gesek. Salah satu cara untuk mengurangi gaya gesek saat mengangkat lemari supaya menjadi ringan adalah ... .",
+          options: ["Mengangkat bersama sama tanpa alat", "Memberikan alas kain yang licin kemudian didorong", "Memberi alas yang kasar supaya mudah didorong", "Mengangkat menggunakan tali tambang"],
+          correct: 1
+        },
+        {
+          question: "Saat musim hujan kita sering terpeleset karena tanah menjadi licin. Permasalahan ini dapat diatasi menggunakan konsep gaya gesek. Cara menambah gaya gesek dapat dilakukan dengan ... .",
+          options: ["Membuat halus permukaan sendal", "Membuat kasar permukaan sendal", "Berjalan tanpa alas kaki", "Semua jawaban benar"],
+          correct: 1
+        },
+        {
+          question: "Kutub magnet yang senama/ sama jika didekatkan akan saling ... .",
+          options: ["Tolak menolak", "Tidak bereaksi", "Tarik menarik", "Semua jawaban benar"],
+          correct: 0
+        },
+        {
+          question: "Berikut ini benda yang dapat ditarik oleh magnet adalah ... .",
+          options: ["Kayu, plastik, besi", "Tanah, kayu, alumunium", "Besi, alumunium, baja", "Plastik, baja, kayu"],
+          correct: 2
+        },
+        {
+          question: "Kayu tidak dapat ditarik dengan magnet karena kayu memiliki sifat ... .",
+          options: ["Feromagnetik", "Paramagnetik", "Diamagnetik", "Magnetis"],
+          correct: 2
+        }
+      ],
+      "Bab 3: Di Sini Tempat Tinggalku": [
+        {
+          question: "Gambar seluruh atau sebagian dari permukaan bumi yang dilukiskan ke suatu bidang datar dengan perbandingan atau skala tertentu disebut . . . .",
+          options: ["atlas", "peta", "globe", "buku"],
+          correct: 1
+        },
+        {
+          question: "Peta memiliki berbagai simbol yang terdapat di dalamnya dan memiliki artinya masing-masing. termasuk simbol warna, Warna kuning yang terdapat pada peta menunjukkan . . . .",
+          options: ["puncak yang tertutup salju", "perairan", "dataran rendah", "dataran tinggi"],
+          correct: 2
+        },
+        {
+          question: "Setiap kenampakan alam pada peta memiliki simbolnya masing-masing. Gunung berapi di dalam peta disimbolkan dengan segitiga berwarna....",
+          options: ["hitam", "biru", "merah", "putih"],
+          correct: 2
+        },
+        {
+          question: "Peta memiliki berbagai komponen. Keterangan dari gambar yang terdapat pada peta yang digunakan untuk mewakili setiap kenampakan alam yang dibuat dinamakan . . .",
+          options: ["simbol peta", "petunjuk mata angin", "tema peta", "legenda"],
+          correct: 3
+        },
+        {
+          question: "Pada peta dengan skala 1: 200.000 jarak antara kota X ke kota Y adalah 4 cm. Jarak antara kota X dan Y sebenarnya adalah . . . .",
+          options: ["5 km", "10 km", "8 km", "20 km"],
+          correct: 2
+        },
+        {
+          question: "Perhatikan jenis-jenis peta di bawah ini: 1) Peta dunia 2) Peta korografi 3) Peta curah hujan 4) Peta topografi 5) Peta pembagian waktu. Berdasarkan data tersebut yang termasuk peta umum ditunjukkan oleh nomor ...",
+          options: ["1,2, dan 4", "2,4, dan 5", "1,2, dan 3", "3,4, dan 5"],
+          correct: 0
+        },
+        {
+          question: "Bentuk peta yang digambar harus sebangun dengan keadaan sebenarnya di lapangan, disebut dengan . . . .",
+          options: ["ekuivalen", "skudistan", "konform", "landform"],
+          correct: 2
+        },
+        {
+          question: "Berikut fungsi utama dari peta adalah untuk . . . .",
+          options: ["mencari peninggalan sejarah", "mengetahui letak suatu tempat", "menganalisis potensi kekayaan alam suatu daerah", "memprogram pekerjaan dalam lingkup kewilayahan"],
+          correct: 1
+        },
+        {
+          question: "Pada peta terdapat garis-garis tegak (vertikal) dan garis-garis mendatar (horizontal) Adapun garis-garis itu disebut . . . .",
+          options: ["garis batas", "garis negara", "garis astronomis", "garis geografis"],
+          correct: 2
+        },
+        {
+          question: "Berikut bukan langkah-langkah dalam membaca peta adalah . . . .",
+          options: ["Menjiplak", "menentukan letak wilayah", "menyebutkan pembagian wilayah", "menyebutkan batas wilayah"],
+          correct: 0
+        },
+        {
+          question: "Sebagian fenomena atau objek yang ada pada peta tidak bersifat tetap atau mengalami perubahan, sehingga dalam pembuatan peta terdapat pada komponen . . . .",
+          options: ["tahun pembuatan peta", "sumber peta", "inset", "judul peta"],
+          correct: 0
+        },
+        {
+          question: "Salah satu bentuk simbol dalam peta adalah warna. Warna biru adalah simbol untuk daerah . . . .",
+          options: ["dataran tinggi", "perairan", "pegunungan", "dataran rendah"],
+          correct: 1
+        },
+        {
+          question: "Bentuk permukaan bumi tidaklah rata. Wilayah daratan luas yang terletak pada ketinggian di atas 200 meter dari permukaan laut adalah . . . .",
+          options: ["dataran tinggi", "gunung", "dataran rendah", "pegunungan"],
+          correct: 0
+        },
+        {
+          question: "Kenampakan alam berupa cekungan berisi air yang dikelilingi daratan disebut . . . .",
+          options: ["laut", "sungai", "selat", "danau"],
+          correct: 3
+        },
+        {
+          question: "Di bawah ini yang bukan ciri-ciri gunung adalah . . .",
+          options: ["sebuah bukit yang berukuran besar", "ketinggian lebih dari 600 meter di atas", "ketinggian lebih dari 200 m di atas", "kadang-kadang mengeluarkan lava"],
+          correct: 2
+        },
+        {
+          question: "Segala sesuatu yang ada di alam atau segala sesuatu yang ada di atas bumi yang secara alamiah disebut . . . .",
+          options: ["gejala alam", "kenampakan alam", "peristiwa alam", "sumber daya alami"],
+          correct: 1
+        },
+        {
+          question: "Daerah yang panjang dan rendah yang biasanya ditemukan di antara perbukitan dan pegunungan adalah . . . .",
+          options: ["lembah", "tanjung", "gunung", "dataran rendah"],
+          correct: 0
+        },
+        {
+          question: "Perhatikan berbagai kenampakan alam berikut! 1) Sungai 2) Waduk 3) dataran rendah 4) pegunungan. Kenampakan alam yang dapat dimanfaatkan oleh masyarakat setempat untuk PLTA ditunjukkan oleh nomor . . . .",
+          options: ["1 dan 2", "2 dan 3", "3 dan 4", "1 dan 4"],
+          correct: 0
+        },
+        {
+          question: "Bentang alam yang ada di permukaan bumi terbentuk melalui berbagai proses. Segala kegiatan magma dari lapisan dalam litosfer menyusup ke lapisan yang lebih atas atau sampai ke luar permukaan bumi disebut . . . .",
+          options: ["pelapukan", "vulkanisme", "erosi", "sedimentasi"],
+          correct: 1
+        },
+        {
+          question: "Tenaga yang bekerja dari dalam bumi yang mengakibatkan pergeseran dan perubahan posisi lapisan batuan, sehingga mengubah bentuk muka bumi disebut . . . .",
+          options: ["tektonisme", "vulkanisme", "sedimentasi", "pelapukan"],
+          correct: 0
+        },
+        {
+          question: "Lapisan yang termasuk dalam lapisan mantel bumi adalah . . . .",
+          options: ["litosfer, hidrosfer, dan atmosfer", "litosfer, astenosfer, dan atmosfer", "litosfer, astenosfer, dan mesosfer", "litosfer, mesosfer, dan hidrosfer"],
+          correct: 2
+        },
+        {
+          question: "Bumi memiliki berbagai lapisan yang menyusunnya. Urutan lapisan bumi dari luar ke dalam yaitu . . . .",
+          options: ["kerak, inti, dan mantel bumi", "kerak, mantel, dan inti bumi", "mantel, kerak, dan inti bumi", "inti, mantel, dan kerak bumi"],
+          correct: 1
+        },
+        {
+          question: "Salah satu kenampakan alam berupa rawa. Berikut pernyataan yang tepat tentang rawa adalah . . . .",
+          options: ["perairan yang sangat luas dan dalam", "laut sempit yang terletak di antara dua pulau", "aliran air yang panjang yang berasal dari mata air", "daerah yang digenangi air dengan tanah yang berlumpur"],
+          correct: 3
+        },
+        {
+          question: "Perhatikan beberapa ciri-ciri kenampakan alam berikut: 1) Memiliki suhu udara tinggi antara 23 derajat hingga 31, 2) Tanahnya subur dengan kelembapan yang pas sehingga cocok untuk lahan pertanian, 3) Banyak dialiri sungai-sungai sebagai sumber air alami, 4) Menjadi pusat kegiatan manusia dalam perdagangan, pendidikan, bisnis, dan transportasi. Ciri-ciri tersebut merupakan gambaran dari permukaan alam berupa . . . .",
+          options: ["dataran tinggi", "pegunungan", "dataran rendah", "perbukitan"],
+          correct: 2
+        },
+        {
+          question: "Berikut yang termasuk komponen peta, kecuali . . . .",
+          options: ["judul", "tematik", "legenda", "skala"],
+          correct: 1
+        }
+        ]
+      },
+      "Matematika": {
+        "Bab 1: Bilangan Cacah sampai 10.000": [
+          {
+            question: "Bilangan 5.678 dibaca....",
+            options: ["Lima ribu enam ratus tujuh delapan", "Lima ribu enam ratus tujuh puluh delapan", "Lima ribu enam tujuh delapan", "Lima enam tujuh delapan"],
+            correct: 1
+          },
+          {
+            question: "Lambang bilangan dari tujuh ribu empat ratus lima puluh tiga adalah....",
+            options: ["7.453", "7.543", "7.435", "7.345"],
+            correct: 0
+          },
+          {
+            question: "Nilai tempat angka 6 pada bilangan 6.789 adalah....",
+            options: ["Satuan", "Puluhan", "Ratusan", "Ribuan"],
+            correct: 3
+          },
+          {
+            question: "4.567 + 2.345 = ....",
+            options: ["6.812", "6.912", "6.902", "7.012"],
+            correct: 1
+          },
+          {
+            question: "8.765 - 3.421 = ....",
+            options: ["5.344", "5.444", "5.244", "5.544"],
+            correct: 0
+          },
+          {
+            question: "Urutan bilangan dari yang terkecil adalah....",
+            options: ["3.456, 3.465, 3.546, 3.645", "3.645, 3.546, 3.465, 3.456", "3.456, 3.546, 3.465, 3.645", "3.465, 3.456, 3.546, 3.645"],
+            correct: 0
+          },
+          {
+            question: "Bilangan 9.999 jika ditambah 1 menjadi....",
+            options: ["10.000", "9.000", "10.999", "11.000"],
+            correct: 0
+          },
+          {
+            question: "Nilai angka 5 pada bilangan 8.567 adalah....",
+            options: ["5", "50", "500", "5.000"],
+            correct: 2
+          },
+          {
+            question: "2.345 + 1.234 + 3.210 = ....",
+            options: ["6.789", "6.889", "6.779", "6.689"],
+            correct: 0
+          },
+          {
+            question: "Bilangan yang lebih besar dari 5.678 adalah....",
+            options: ["5.677", "5.687", "5.668", "5.578"],
+            correct: 1
+          },
+          {
+            question: "7.000 - 2.345 = ....",
+            options: ["4.655", "4.755", "4.665", "4.555"],
+            correct: 0
+          },
+          {
+            question: "Bilangan genap antara 4.560 dan 4.570 adalah....",
+            options: ["4.561, 4.563, 4.565, 4.567, 4.569", "4.562, 4.564, 4.566, 4.568", "4.560, 4.562, 4.564, 4.566, 4.568", "4.561, 4.562, 4.563, 4.564, 4.565"],
+            correct: 1
+          },
+          {
+            question: "Bentuk panjang dari 6.789 adalah....",
+            options: ["6.000 + 700 + 80 + 9", "6.000 + 700 + 8 + 9", "600 + 700 + 80 + 9", "6.000 + 70 + 80 + 9"],
+            correct: 0
+          },
+          {
+            question: "3.456 ... 3.465. Tanda yang tepat adalah....",
+            options: ["=", ">", "<", "≥"],
+            correct: 2
+          },
+          {
+            question: "Bilangan ganjil terbesar yang kurang dari 5.000 adalah....",
+            options: ["4.999", "4.998", "4.997", "5.001"],
+            correct: 0
+          },
+          {
+            question: "1.234 + ... = 5.000. Bilangan yang tepat adalah....",
+            options: ["3.766", "3.866", "3.666", "3.776"],
+            correct: 0
+          },
+          {
+            question: "Bilangan 8.765 dibulatkan ke ribuan terdekat menjadi....",
+            options: ["8.000", "9.000", "8.700", "8.800"],
+            correct: 1
+          },
+          {
+            question: "Hasil dari 4.567 + 2.345 - 1.234 = ....",
+            options: ["5.678", "5.778", "5.578", "5.878"],
+            correct: 0
+          },
+          {
+            question: "Bilangan yang nilainya sama dengan 5 ribuan + 6 ratusan + 7 puluhan + 8 satuan adalah....",
+            options: ["5.678", "5.768", "5.687", "5.876"],
+            correct: 0
+          },
+          {
+            question: "9.876 - ... = 4.321. Bilangan yang tepat adalah....",
+            options: ["5.555", "5.655", "5.455", "5.545"],
+            correct: 0
+          }
+        ],
+        "Bab 2: Pecahan": [
+          {
+            question: "Pecahan 3/4 dibaca....",
+            options: ["Tiga per empat", "Tiga empat", "Empat per tiga", "Tiga banding empat"],
+            correct: 0
+          },
+          {
+            question: "Pecahan yang senilai dengan 1/2 adalah....",
+            options: ["2/3", "2/4", "3/4", "1/4"],
+            correct: 1
+          },
+          {
+            question: "1/4 + 2/4 = ....",
+            options: ["3/4", "3/8", "2/4", "1/2"],
+            correct: 0
+          },
+          {
+            question: "Pecahan 5/8 ... 3/8. Tanda yang tepat adalah....",
+            options: ["<", ">", "=", "≤"],
+            correct: 1
+          },
+          {
+            question: "Bentuk pecahan dari 0,5 adalah....",
+            options: ["1/2", "1/5", "5/10", "5/100"],
+            correct: 0
+          },
+          {
+            question: "3/5 - 1/5 = ....",
+            options: ["2/5", "4/5", "2/10", "4/10"],
+            correct: 0
+          },
+          {
+            question: "Pecahan campuran dari 7/4 adalah....",
+            options: ["1 3/4", "1 1/4", "2 3/4", "2 1/4"],
+            correct: 0
+          },
+          {
+            question: "2/3 + 1/3 = ....",
+            options: ["3/3", "3/6", "1", "2/3"],
+            correct: 2
+          },
+          {
+            question: "Pecahan yang paling besar adalah....",
+            options: ["1/4", "2/4", "3/4", "1/2"],
+            correct: 2
+          },
+          {
+            question: "Bentuk desimal dari 3/4 adalah....",
+            options: ["0,25", "0,5", "0,75", "1,0"],
+            correct: 2
+          },
+          {
+            question: "5/6 - 2/6 = ....",
+            options: ["3/6", "7/6", "3/12", "1/2"],
+            correct: 0
+          },
+          {
+            question: "Pecahan biasa dari 1 1/2 adalah....",
+            options: ["2/2", "3/2", "1/2", "4/2"],
+            correct: 1
+          },
+          {
+            question: "Urutan pecahan dari yang terkecil adalah....",
+            options: ["1/4, 1/3, 1/2, 2/3", "2/3, 1/2, 1/3, 1/4", "1/2, 1/3, 1/4, 2/3", "1/3, 1/4, 1/2, 2/3"],
+            correct: 0
+          },
+          {
+            question: "2/5 + 2/5 = ....",
+            options: ["4/5", "4/10", "2/5", "1"],
+            correct: 0
+          },
+          {
+            question: "Pecahan yang senilai dengan 2/6 adalah....",
+            options: ["1/3", "2/3", "3/6", "4/6"],
+            correct: 0
+          },
+          {
+            question: "3/4 - 1/4 = ....",
+            options: ["2/4", "4/4", "2/8", "1/2"],
+            correct: 0
+          },
+          {
+            question: "Bentuk persen dari 1/4 adalah....",
+            options: ["25%", "50%", "75%", "100%"],
+            correct: 0
+          },
+          {
+            question: "4/5 ... 3/5. Tanda yang tepat adalah....",
+            options: ["<", "=", ">", "≤"],
+            correct: 2
+          },
+          {
+            question: "Pecahan 6/8 jika disederhanakan menjadi....",
+            options: ["3/4", "2/4", "1/2", "4/6"],
+            correct: 0
+          },
+          {
+            question: "1/2 + 1/4 = ....",
+            options: ["2/6", "3/4", "2/4", "1/4"],
+            correct: 1
+          }
+        ],
+        "Bab 3: Pola Gambar dan Pola Bilangan": [
+          {
+            question: "Banyaknya benda pada pola berikutnya yaitu...\n(Pola gambar menunjukkan: 2, 5, 8, 11, ...)",
+            options: ["14", "15", "16", "18"],
+            correct: 0
+          },
+          {
+            question: "Banyaknya benda pada pola berikutnya yaitu...\n(Pola gambar menunjukkan: 3, 6, 9, 12, 15, ...)",
+            options: ["17", "18", "19", "21"],
+            correct: 1
+          },
+          {
+            question: "Banyak benda yang sesuai dengan pola gambar di atas yaitu...\n(Pola gambar menunjukkan: 1, 2, 3, 4, ...)",
+            options: ["4", "5", "6", "7"],
+            correct: 1
+          },
+          {
+            question: "Banyaknya benda pada pola berikutnya yaitu...\n(Pola gambar menunjukkan: 6, 5, 4, ...)",
+            options: ["3", "4", "5", "6"],
+            correct: 0
+          },
+          {
+            question: "Banyaknya benda pada pola berikutnya yaitu...\n(Pola gambar menunjukkan: 5, 4, 3, 2, ...)",
+            options: ["1", "2", "3", "4"],
+            correct: 0
+          },
+          {
+            question: "Banyak benda yang sesuai dengan pola gambar di atas yaitu...\n(Pola gambar menunjukkan: 3, 2, 1, ...)",
+            options: ["0", "1", "2", "3"],
+            correct: 0
+          },
+          {
+            question: "Bilangan yang tepat untuk mengisi pola bilangan di atas yaitu...\n(Pola: 15, 18, ..., 24)",
+            options: ["21", "22", "23", "24"],
+            correct: 0
+          },
+          {
+            question: "Bilangan yang tepat untuk mengisi pola bilangan di atas yaitu...\n(Pola: 30, 33, ..., 39)",
+            options: ["36", "37", "38", "39"],
+            correct: 0
+          },
+          {
+            question: "8, 16, ..., 32, 40\nBilangan yang tepat untuk mengisi pola bilangan di atas yaitu...",
+            options: ["18", "20", "24", "27"],
+            correct: 2
+          },
+          {
+            question: "Di suatu gedung pertemuan terdapat beberapa baris kursi, pada baris paling depan terdapat 10 kursi, sedangkan pada baris kedua terdapat 13 kursi, baris ketiga terdapat 16 kursi. Banyak kursi pada baris keenam yaitu...",
+            options: ["22", "25", "27", "29"],
+            correct: 1
+          },
+          {
+            question: "Bilangan yang tepat untuk mengisi pola bilangan di atas yaitu...\n(Pola: 19, 21, ..., 25)",
+            options: ["22", "23", "24", "25"],
+            correct: 1
+          },
+          {
+            question: "45, 39, 33, 27, ...\nBilangan yang tepat untuk mengisi pola bilangan di atas yaitu...",
+            options: ["20", "21", "22", "23"],
+            correct: 1
+          },
+          {
+            question: "99, 92, ..., 78\nBilangan yang tepat untuk mengisi pola bilangan di atas yaitu...",
+            options: ["82", "83", "85", "87"],
+            correct: 2
+          },
+          {
+            question: "Pabrik elektronik memproduksi kulkas selama setahun. Pada bulan januari memproduksi 80 kulkas, pada bulan februari 76 kulkas, pada bulan maret 72 kulkas. Pabrik tersebut memproduksi kulkas pada bulan juni sebanyak...",
+            options: ["52", "54", "58", "60"],
+            correct: 3
+          },
+          {
+            question: "Dani ditugaskan menata buku oleh Pak Guru. Pada rak pertama, Dani menata 24 buku, pada rak kedua menata 21 buku, pada rak ketiga menata 18 buku. Banyak buku yang ditata oleh Dani pada rak kelima yaitu...",
+            options: ["12", "15", "16", "17"],
+            correct: 0
+          }
+        ]
+      },
+      "Budaya Melayu Riau": {
+        "Ujian Akhir Semester": [
+          {
+            question: "Bandar udara adalah tempat umum untuk kegiatan . . . .",
+            options: ["Wisata", "Penerbangan", "Memancing", "Menyapu"],
+            correct: 1
+          },
+          {
+            question: "Tempat ibadah umat Islam, adalah ...",
+            options: ["Masjid", "Gereja", "Wihara", "Pura"],
+            correct: 0
+          },
+          {
+            question: "Tempat ibadah umat Hindu, adalah ...",
+            options: ["Masjid", "Gereja", "Wihara", "Pura"],
+            correct: 3
+          },
+          {
+            question: "Pelabuhan kapal adalah tempat orang melakukan kegiatan...",
+            options: ["Permainan", "Perjanjian", "Pelayaran", "Penerbangan"],
+            correct: 2
+          },
+          {
+            question: "Orang yang selalu menunda pekerjaan, akan selalu mengatakan...",
+            options: ["Baiklah", "Siap sedia", "Nanti saja", "Tidak mahu"],
+            correct: 2
+          },
+          {
+            question: "Sifat menunda pekerjaan adalah apabila...",
+            options: ["PR diselesaikan begitu pulang sekolah.", "Melipat selimut begitu bangun dari tidur.", "Membaca buku pelajaran begitu mau ujian.", "Langsung datang begitu ibu memanggil."],
+            correct: 2
+          },
+          {
+            question: "Keperluan utama manusia adalah...",
+            options: ["Baju dan sepeda", "Bantal dan kasur", "Main dan olahraga", "Makan dan minum"],
+            correct: 3
+          },
+          {
+            question: "Nama-nama hari yang kita gunakan berasal dari bahasa...",
+            options: ["Arab", "India", "Inggris", "Romawi"],
+            correct: 0
+          },
+          {
+            question: "Arti dari hari Jum'at adalah ...",
+            options: ["Berkumpul", "Keenam", "Kelima", "Bersama"],
+            correct: 0
+          },
+          {
+            question: "Waktu pagi adalah ...",
+            options: ["Dari matahari terbit hingga pukul 10", "Dari pukul 10 hingga pukul 14", "Dari pukul 14 hingga pukul 18", "Dari pukul 16 hingga matahari terbenam"],
+            correct: 0
+          },
+          {
+            question: "Saat matahari pagi mulai terasa panas, disebut...",
+            options: ["Fajar", "Subuh", "Dhuha", "Magrib"],
+            correct: 2
+          },
+          {
+            question: "Sebelum matahari terbenam disebut...",
+            options: ["Senja", "Pagi", "Siang", "Malam"],
+            correct: 0
+          },
+          {
+            question: "Maksud air susu dibalas dengan air tuba, yaitu...",
+            options: ["Amal yang baik akan mendapat pahala", "Sesuatu yang baik dibalas dengan yang buruk", "Kebersamaan dan gotong-royong", "Perbuatan saling tolong menolong"],
+            correct: 1
+          },
+          {
+            question: "Singa adalah hewan yang juga dikenal sebagai...",
+            options: ["Raja rimba", "Raja jalan", "Raja alam", "Raja sehari"],
+            correct: 0
+          },
+          {
+            question: "Kalender Masehi dikenal juga dengan nama...",
+            options: ["Kalender Hijriyah", "Kalender Pendidikan", "Kalender Daerah", "Kalender Gregorian"],
+            correct: 3
+          },
+          {
+            question: "Jumlah hari pada bulan Agustus adalah ...",
+            options: ["28", "29", "30", "31"],
+            correct: 3
+          },
+          {
+            question: "Permulaan hitungan kalender Masehi berdasarkan pada . . . .",
+            options: ["Hari libur nasional", "Proklamasi Kemerdekaan Indonesia", "Hari lahir Yesus di Nazaret", "Pembentukan Persatuan Bangsa-Bangsa (PBB)"],
+            correct: 2
+          },
+          {
+            question: "Jumlah bulan dalam kalender Masehi adalah ...",
+            options: ["10 bulan", "11 bulan", "12 bulan", "24 bulan"],
+            correct: 2
+          },
+          {
+            question: "Hitungan hari dalam kalender Masehi berdasarkan pada . . . .",
+            options: ["Gerak edar bulan mengelilingi matahari", "Gerak edar bulan mengelilingi bumi", "Gerak edar bumi mengelilingi matahari", "Gerak edar matahari mengelilingi bumi"],
+            correct: 2
+          },
+          {
+            question: "Kalender Hijriyah dikenal juga dengan nama...",
+            options: ["Kalender Qamariyah", "Kalender Syamsiyah", "Kalender Nujumiyah", "Kalender Kaukabiyah"],
+            correct: 0
+          },
+          {
+            question: "Kegiatan melihat bulan untuk menentukan awal bulan, disebut...",
+            options: ["Ruqyah", "Hisab", "Rukyah", "Qira'ah"],
+            correct: 2
+          },
+          {
+            question: "Hitungan kalender Hijriyah dimulai berdasarkan pada peristiwa....",
+            options: ["Hijrah Nabi Muhammad dari Mekah ke Madinah", "Hari lahir Nabi Muhammad di kota Mekah", "Nabi Muhammad menerima wahyu pertama", "Hari wafat Nabi Muhammad di Madinah"],
+            correct: 0
+          },
+          {
+            question: "Arti bulan Ramadhan adalah sangat...",
+            options: ["mulia", "suci", "panas", "berkah"],
+            correct: 2
+          },
+          {
+            question: "Sejak zaman dahulu, orang menunaikan ibadah haji pada bulan...",
+            options: ["Muharram", "Rabiul Awal", "Syawal", "Zulhijjah"],
+            correct: 3
+          },
+          {
+            question: "Penghitungan hari dalam kalender Hijriyah berdasarkan pada...",
+            options: ["Gerak edar bulan mengelilingi matahari", "Gerak edar bulan mengelilingi bumi", "Gerak edar bumi mengelilingi matahari", "Gerak edar matahari mengelilingi bumi"],
+            correct: 1
+          },
+          {
+            question: "Penggunaan kalender Hijriyah berdasarkan pada ibadah umat...",
+            options: ["Islam", "Majusi", "Nasrani", "Yahudi"],
+            correct: 0
+          },
+          {
+            question: "Penggunaan kalender Masehi berdasarkan pada keyakinan umat...",
+            options: ["Islam", "Majusi", "Nasrani", "Yahudi"],
+            correct: 2
+          },
+          {
+            question: "Alat menangkap ikan yang dilarang adalah ...",
+            options: ["Setrum", "Jaring", "Pancing", "Unak"],
+            correct: 0
+          },
+          {
+            question: "Alat tangkap ikan yang bukan dari jenis jaring adalah ...",
+            options: ["Pukat", "Lukah", "Jala", "Langgai"],
+            correct: 1
+          },
+          {
+            question: "Kegiatan keji yang memusnahkan semua makhluk air adalah...",
+            options: ["Menuba", "Memancing", "Menyelam", "Menjala"],
+            correct: 0
+          },
+          {
+            question: "Jaring besar dan panjang yang dipasang di muara sungai, disebut...",
+            options: ["Lubuk", "Pukat", "Jermal", "Guntang"],
+            correct: 2
+          },
+          {
+            question: "Kendaraan yang digunakan di air adalah...",
+            options: ["Kuda", "Sampan", "Sepeda", "Pelampung"],
+            correct: 1
+          },
+          {
+            question: "Alasan Lebai Malang berkayuh ke hulu dan ke hilir adalah ...",
+            options: ["Arus sungai yang deras", "Sungai yang tiba-tiba saja pasang dan surut", "Bingung memilih antara 1 atau 2 kepala kerbau", "Lupa alamat rumah orang yang kenduri"],
+            correct: 2
+          },
+          {
+            question: "Mengayuh perahu disebut juga dengan...",
+            options: ["Mendayung", "Berenang", "Menyelam", "Mencebur"],
+            correct: 0
+          },
+          {
+            question: "Gasing tradisional dibuat dari....",
+            options: ["Kapas", "Batu", "Besi", "Kayu"],
+            correct: 3
+          },
+          {
+            question: "Bentuk gasing tradisional dapat dikelompokkan menjadi...",
+            options: ["Panjang, pendek dan sedang", "Bulat, lonjong dan pipih", "Besar, kecil dan menengah", "Tinggi, pendek dan rendah"],
+            correct: 1
+          },
+          {
+            question: "Gasing yang dibuat dari bahan plastik, selalu dikembangkan oleh...",
+            options: ["Arab dan Rusia", "Indonesia dan India", "Jepang dan Cina", "Amerika dan Inggris"],
+            correct: 2
+          },
+          {
+            question: "Selain untuk bermain, gasing juga digunakan orang untuk...",
+            options: ["Menggiling lada", "Meramal nasib", "Panen kopi", "Melihat makhluk gaib"],
+            correct: 1
+          },
+          {
+            question: "Berikut ini adalah jenis gasing, kecuali....",
+            options: ["Lonjong", "Kotak", "Bulat", "Pipih"],
+            correct: 1
+          },
+          {
+            question: "Tali dari kayu yang digunakan untuk memutar gasing, disebut...",
+            options: ["Serap", "Terap", "Derap", "Gelap"],
+            correct: 1
+          }
+        ]
+      },
+      "Seni Rupa": {
+        "Bab 1: Menggambar Sketsa": [
+          {
+            question: "Pakaian yang sangat kita idamkan, yang membuat kita merasa percaya diri, nyaman, dan merepresentasikan gaya pribadi kita secara sempurna disebut pakaian . . . .",
+            options: ["impian", "kasual", "formal", "cosplay"],
+            correct: 0
+          },
+          {
+            question: "Lala membuat sketsa sebuah pakaian. Pakaian tersebut berupa baju luar yang menutupi bagian leher hingga pinggang atau pinggul dengan bukaan di bagian depan, Pakaian tersebut disebut . . . .",
+            options: ["kemeja", "sweter", "jaket", "gaun"],
+            correct: 2
+          },
+          {
+            question: "Kemeja perempuan dikenal pula dengan nama . . . .",
+            options: ["tudung", "dress", "rompi", "blus"],
+            correct: 3
+          },
+          {
+            question: "Rok adalah pakaian bagian bawah perempuan yang berbentuk seperti . . . .",
+            options: ["bola", "persegi", "pipa", "kertas"],
+            correct: 2
+          },
+          {
+            question: "Angga menggambar pakaian atasan yang disertai tudung. Pakaian tersebut termasuk kelompok pakaian . . . .",
+            options: ["formal", "impian", "kasual", "cosplay"],
+            correct: 2
+          },
+          {
+            question: "Untuk membuat sketsa pakaian formal yang harus dipahami pertama kali adalah memahami . . . .",
+            options: ["definisi pakaian formal", "unsur-unsur sketsa", "cara membuat pakaian formal", "harga pakaian formal"],
+            correct: 0
+          },
+          {
+            question: "Contoh pakaian formal adalah . . . .",
+            options: ["kemeja", "oblong", "jaket", "sweter"],
+            correct: 0
+          },
+          {
+            question: "Media untuk membuat sketsa adalah . . . .",
+            options: ["kertas", "gunting", "penghapus", "penggaris"],
+            correct: 0
+          },
+          {
+            question: "Sketsa pakaian impian dibuat berdasarkan . . . pembuatnya",
+            options: ["keinginan dan imajinasi", "alat dan bahan", "imajinasi dan ekspresi", "ekspresi dan antusias"],
+            correct: 0
+          },
+          {
+            question: "Tujuan membuat sketsa pakaian adalah untuk . . . .",
+            options: ["menjual pakaian", "membuat pola pakaian", "membuat pakaian dari kertas", "melatih kreativitas dalam mendesain pakaian"],
+            correct: 3
+          },
+          {
+            question: "Sketsa dapat dikatakan sebagai kegiatan mendasar dan sangat penting untuk melatih . . . .",
+            options: ["imajinasi", "keterampilan", "kesabaran", "ekspresi"],
+            correct: 1
+          },
+          {
+            question: "Andre membuat sketsa berupa atasan lengan pendek tanpa kancing dan kerah. Andre membuat sketsa . . . .",
+            options: ["oblong", "jas", "syal", "rompi"],
+            correct: 0
+          },
+          {
+            question: "Alat yang paling sering digunakan untuk membuat sketsa pakaian adalah . . . .",
+            options: ["kuas cat air", "spidol warna", "pensil", "krayon"],
+            correct: 2
+          },
+          {
+            question: "Tujuan utama dalam membuat sketsa cosplay adalah untuk . . . .",
+            options: ["langsung membuat kostum", "merencanakan desain kostum", "menggambar hewan dan tumbuhan", "membuat karakter kartun"],
+            correct: 1
+          },
+          {
+            question: "Lia sedang membuat sketsa cosplay. Cosplay artinya . . . .",
+            options: ["pakaian anime", "busana resmi", "kostum bermain", "pakaian bebas"],
+            correct: 2
+          },
+          {
+            question: "Faktor yang perlu diperhatikan saat menggambar sketsa cosplay tumbuhan menjadi manusia adalah . . . .",
+            options: ["hanya menggambar wajah manusia", "menggabungkan ciri-ciri tumbuhan dan manusia", "membuat tumbuhan terlihat sangat kecil", "menggambar tumbuhan seperti biasa"],
+            correct: 1
+          },
+          {
+            question: "Berikut teknik yang dapat digunakan untuk menggambar sketsa, kecuali . . . .",
+            options: ["dussel", "outline", "arsir", "ekspresif"],
+            correct: 3
+          },
+          {
+            question: "Tasya membuat sketsa pakaian impiannya. Pakaian tersebut terdiri atas topi yang tinggi, celemek, jaket, celana panjang, dan safety shoes. Pakaian impian Tasya biasanya digunakan oleh . . . .",
+            options: ["polisi", "koki", "dokter", "pilot"],
+            correct: 1
+          },
+          {
+            question: "Sketsa dibuat dengan goresan-goresan pensil hingga menyerupai . . . . benda aslinya.",
+            options: ["ukuran", "kualitas", "warna", "wujud"],
+            correct: 3
+          },
+          {
+            question: "Jenis pakaian berikut yang tidak termasuk pakaian formal adalah.....",
+            options: ["kemeja", "jas", "celana pendek", "rok"],
+            correct: 2
+          },
+          {
+            question: "Berikut yang dimaksud dengan proporsi dalam menggambar sketsa adalah . . . .",
+            options: ["ukuran objek yang sama persis dengan aslinya", "perbandingan ukuran antara bagian-bagian objek", "warna yang digunakan dalam gambar", "jumlah detail dalam gambar"],
+            correct: 1
+          },
+          {
+            question: "Sketsa biasanya dibentuk menggunakan unsur.....",
+            options: ["warna", "garis", "gerak", "bunyi"],
+            correct: 1
+          },
+          {
+            question: "Lia membuat sketsa pakaian atas yang menutupi bagian lengan, dada, bahu, berkerah, berkancing tengah dari atas sampai ke bawah, dan menutupi tubuh sampai bagian perut. Pakaian tersebut disebut . . . .",
+            options: ["kaus", "jaket", "hem", "hoodie"],
+            correct: 2
+          },
+          {
+            question: "Berikut bukan termasuk unsur sketsa adalah...",
+            options: ["garis", "bidang", "gerak", "bentuk"],
+            correct: 2
+          },
+          {
+            question: "Doni akan membuat sketsa jas. Berikut termasuk ciri utama jas adalah . . . .",
+            options: ["berlengan pendek", "dibuat dari denim", "memiliki kancing", "termasuk pakaian hangat"],
+            correct: 2
+          },
+          {
+            question: "Langkah pertama membuat sketsa pakaian impian adalah . . . .",
+            options: ["membayangkan detail pakaian impian tersebut", "menentukan jenis pakaian impian yang akan dibuat sketsa", "menggambar sketsa", "mewarnai dengan warna yang sesuai"],
+            correct: 1
+          },
+          {
+            question: "Aksesori yang sering digunakan untuk melengkapi pakaian formal pria adalah . . . .",
+            options: ["topi pantai", "dasi kupu-kupu", "sandal jepit", "kacamata hitam"],
+            correct: 1
+          },
+          {
+            question: "Menggambar sketsa pada dasarnya adalah menarik . . . . dengan spontan.",
+            options: ["titik", "garis", "bentuk", "bidang"],
+            correct: 1
+          },
+          {
+            question: "Gambaran atau lukisan kasar, ringan, dan semata-mata hanya untuk menunjukkan garis besar suatu benda disebut . . . .",
+            options: ["tekstur", "ilustrasi", "sketsa", "ornamen"],
+            correct: 2
+          },
+          {
+            question: "Alasan kita perlu membuat sketsa sebelum membuat pakaian sungguhan adalah . . . .",
+            options: ["agar lebih mudah membeli kain", "agar tahu seperti apa bentuk pakaian yang akan dibuat", "agar bisa langsung menjahit", "agar tidak perlu mengukur tubuh"],
+            correct: 1
+          },
+          {
+            question: "Sketsa termasuk karya seni rupa . . . . dimensi",
+            options: ["satu", "dua", "tiga", "empat"],
+            correct: 1
+          },
+          {
+            question: "Dalam sketsa, garis memiliki peran penting karena . . . .",
+            options: ["mudah dibuat", "bentuknya tegas", "mempertajam pengamatan", "untuk kerangka gambar"],
+            correct: 3
+          },
+          {
+            question: "Berikut merupakan teknik membuat sketsa tingkat lanjut adalah . . . .",
+            options: ["pointilis, akuarel, dan dussel", "butsir, anyam, dan blok", "cetak, butsir, dan akuarel", "arsir, butsir, dan blok"],
+            correct: 0
+          },
+          {
+            question: "Gambar akan lebih menarik apabila diberi . . . .",
+            options: ["garis", "warna", "titik", "bidang"],
+            correct: 1
+          },
+          {
+            question: "Teknik menggambar dengan cara menghitamkan seluruh bagian dalam gambar disebut . . . .",
+            options: ["dussel", "outline", "pointilis", "arsir"],
+            correct: 3
+          },
+          {
+            question: "Jika ingin membuat sketsa pakaian terlihat berdimensi, teknik yang paling tepat digunakan adalah . . . .",
+            options: ["outline", "pointilis", "arsir", "dussel"],
+            correct: 2
+          },
+          {
+            question: "Saat mulai membuat sketsa dengan pensil, kemungkinan garis yang dihasilkan akan terlihat . . . .",
+            options: ["tebal", "jelas", "tipis", "tidak beraturan"],
+            correct: 2
+          },
+          {
+            question: "Bagian dari pakaian formal yang perlu diperhatikan saat menggambar sketsa adalah . . . .",
+            options: ["hanya bagian atas", "hanya bagian bawah", "seluruh bagian, termasuk detail seperti kerah, kancing, dan hiasan", "hanya warna pakaian"],
+            correct: 2
+          },
+          {
+            question: "Jika ingin cosplay menjadi kucing, bagian tubuh hewan yang harus diperhatikan saat membuat sketsa adalah . . . .",
+            options: ["sayap dan paruh", "telinga, ekor, dan kumis", "kaki yang panjang dan leher yang jenjang", "cangkang yang keras"],
+            correct: 1
+          },
+          {
+            question: "Jenis pakaian berikut yang termasuk pakaian kasual, kecuali . . . .",
+            options: ["kaos", "jas", "celana jeans", "sepatu sneakers"],
+            correct: 1
+          }
+        ],
+        "Bab 2: Menelaah Karakteristik Alat dan Bahan": [
+          {
+            question: "Jenis cat yang dicampur dengan resin yang larut dalam air adalah ....",
+            options: ["cat air", "cat poster", "cat akrilik", "cat minyak"],
+            correct: 2
+          },
+          {
+            question: "Alisa membeli pensil berkode 2 B. Berdasarkan teksturnya, pensil yang dibeli Alisa termasuk pensil....",
+            options: ["lunak", "sedang", "keras", "kasar"],
+            correct: 0
+          },
+          {
+            question: "Alat gambar yang membutuhkan pengencer untuk diaplikasikan adalah . . . .",
+            options: ["pensil", "pastel", "cat air", "krayon"],
+            correct: 2
+          },
+          {
+            question: "Deni ingin menghilangkan goresan-goresan pensil yang tidak digunakan dalam karyanya. Alat yang ia butuhkan adalah....",
+            options: ["pensil", "penghapus", "sudip", "spidol"],
+            correct: 1
+          },
+          {
+            question: "Bahan mineral yang tidak larut dengan air dalam waktu yang lama jika sudah menjadi padat adalah.....",
+            options: ["kaca", "fiberglass", "gips", "lilin"],
+            correct: 2
+          },
+          {
+            question: "Contoh karya seni rupa tiga dimensi adalah ....",
+            options: ["lukisan", "patung", "tulisan", "stiker"],
+            correct: 1
+          },
+          {
+            question: "Karya seni rupa berbahan kaca dibuat dengan teknik....",
+            options: ["dilebur dan dibentuk", "dipahat", "diukir", "dipotong dan ditempel"],
+            correct: 0
+          },
+          {
+            question: "Bahan yang memiliki serat alami dan sering digunakan untuk membuat berbagai jenis karya seni, mulai dari lukisan hingga patung adalah . . . .",
+            options: ["kaca", "kayu", "plastik", "logam"],
+            correct: 1
+          },
+          {
+            question: "Keramik adalah karya seni rupa yang dibuat dari....",
+            options: ["tanah liat", "logam", "kaca", "kayu"],
+            correct: 0
+          },
+          {
+            question: "Berikut yang termasuk pewarna kering adalah ....",
+            options: ["cat air", "cat poster", "cat akrilik", "pensil warna"],
+            correct: 3
+          },
+          {
+            question: "Bahan kayu dapat dibuat karya seni rupa dengan teknik.....",
+            options: ["ukir", "cetak", "tempel", "butsir"],
+            correct: 0
+          },
+          {
+            question: "Bahan yang transparan dan sering digunakan untuk membuat karya seni instalasi adalah.....",
+            options: ["kertas", "kaca", "kayu", "batu"],
+            correct: 1
+          },
+          {
+            question: "Kelemahan cat ini adalah tidak tahan air. Setelah kering, cat dapat luntur atau mengalami kerusakan jika terkena air atau lembap. Jenis cat yang dimaksud adalah...",
+            options: ["cat air", "cat akrilik", "cat minyak", "cat poster"],
+            correct: 3
+          },
+          {
+            question: "Alat gambar yang cocok untuk membuat gradasi warna yang halus adalah . . . .",
+            options: ["krayon", "pastel minyak", "pensil pastel", "spidol"],
+            correct: 2
+          },
+          {
+            question: "Alat gambar yang cocok untuk membuat gambar yang cepat kering adalah......",
+            options: ["cat minyak", "cat akrilik", "cat air", "tinta"],
+            correct: 1
+          },
+          {
+            question: "Cat akrilik merupakan jenis pewarna yang cocok untuk pelukis pemula. Adapun karakteristik gambar dengan pewarna cat akrilik adalah . . . .",
+            options: ["warna mudah tercampur", "warna lebih transparan", "warna menutup semua permukaan media gambar", "cat dapat dibuat secara blok ataupun tercampur (gradasi)"],
+            correct: 3
+          },
+          {
+            question: "Pewarna kering yang dapat diaplikasikan secara langsung ke kertas atau menggunakan alat bantu, seperti cotton bud atau jari adalah",
+            options: ["pensil warna", "pastel", "krayon", "serbuk pewarna"],
+            correct: 1
+          },
+          {
+            question: "Berikut termasuk ciri krayon adalah",
+            options: ["sangat keras", "mudah patah", "memerlukan air", "terbuat dari kayu"],
+            correct: 1
+          },
+          {
+            question: "Jenis pewarna seperti gambar berikut adalah....",
+            options: ["cat akrilik", "cat minyak", "cat poster", "cat air"],
+            correct: 3
+          },
+          {
+            question: "Berikut bukan karya seni rupa tiga dimensi adalah.....",
+            options: ["guci", "lukisan", "patung", "anyaman"],
+            correct: 1
+          },
+          {
+            question: "Bahan keras ada yang memiliki karakteristik lentur sehingga mudah dibentuk. Bahan keras yang memiliki karakteristik lentur adalah.....",
+            options: ["kayu", "bambu", "rotan", "kaca"],
+            correct: 2
+          },
+          {
+            question: "Bahan tanah liat umumnya berwarna",
+            options: ["cokelat", "hitam", "abu-abu", "merah"],
+            correct: 2
+          },
+          {
+            question: "Karya seni rupa yang dibuat dari tanah liat adalah . . . .",
+            options: ["gerabah", "guci", "anyaman", "patung"],
+            correct: 0
+          },
+          {
+            question: "Sudip dan butsir merupakan alat khusus yang digunakan untuk membuat karya seni dari . . . .",
+            options: ["cat air", "tanah liat", "tinta bak", "krayon"],
+            correct: 1
+          },
+          {
+            question: "Berikut bukan kelebihan gunting adalah......",
+            options: ["mudah digunakan", "memerlukan alas potong", "dapat diasah kembali", "hanya untuk memotong garis lurus"],
+            correct: 3
+          },
+          {
+            question: "Berikut yang termasuk bahan lunak adalah ....",
+            options: ["kayu", "kaca", "sabun", "logam"],
+            correct: 2
+          },
+          {
+            question: "Pewarna yang memiliki pilihan warna sangat lengkap adalah ....",
+            options: ["tinta bak", "cat akrilik", "pensil warna", "cat air"],
+            correct: 2
+          },
+          {
+            question: "Sifat fiberglass adalah . . . .",
+            options: ["tahan lama dan kuat", "rapuh dan lunak", "mudah meleleh", "mudah patah"],
+            correct: 0
+          },
+          {
+            question: "Berikut yang membuat warna cat air berbeda dengan warna krayon adalah . . . .",
+            options: ["cat air lebih tebal", "cat air lebih mudah dihapus", "cat air bisa menghasilkan warna yang lebih lembut dan transparan", "cat air tidak bisa dicampur"],
+            correct: 2
+          },
+          {
+            question: "Campuran warna biru dan kuning menghasilkan warna . . . .",
+            options: ["jingga", "hijau", "oranye", "ungu"],
+            correct: 1
+          },
+          {
+            question: "Warna merah, kuning, dan biru disebut sebagai warna . . . .",
+            options: ["sekunder", "primer", "tersier", "netral"],
+            correct: 1
+          },
+          {
+            question: "Alat yang biasa digunakan untuk membuat gambar sketsa adalah....",
+            options: ["kuas", "pahat", "pensil", "gunting"],
+            correct: 2
+          },
+          {
+            question: "Bahan yang bisa dibentuk menjadi berbagai bentuk dan mengeras saat kering adalah . . . .",
+            options: ["air", "pasir", "plastisin", "busa"],
+            correct: 2
+          },
+          {
+            question: "Alat pahat digunakan untuk membentuk patung dari bahan....",
+            options: ["es batu", "kayu", "tanah liat", "logam"],
+            correct: 1
+          },
+          {
+            question: "Warna yang melambangkan kesucian adalah ....",
+            options: ["merah", "hitam", "putih", "hijau"],
+            correct: 2
+          },
+          {
+            question: "Alat yang digunakan untuk membuat gerabah dari tanah liat adalah ....",
+            options: ["kuas", "pahat", "pensil", "butsir"],
+            correct: 3
+          },
+          {
+            question: "Alat yang paling cocok untuk membuat garis tebal dan tegas adalah.....",
+            options: ["pensil 2B", "kuas cat air", "spidol permanen", "pensil warna"],
+            correct: 2
+          }
+        ],
+        "Bab 3: Mengkreasikan Karya Seni Rupa Dua Dimensi dan Tiga Dimensi": [
+          {
+            question: "Contoh karya seni rupa dua dimensi yang sering kita lihat di dinding rumah adalah.....",
+            options: ["patung", "vas bunga", "kaligrafi", "meja"],
+            correct: 2
+          },
+          {
+            question: "Batik merupakan contoh karya seni rupa dua dimensi. Berikut jenis-jenis batik berdasarkan cara pembuatannya, kecuali batik....",
+            options: ["tulis", "lukis", "cap/sablon", "anyam"],
+            correct: 3
+          },
+          {
+            question: "Bahan yang digunakan sebagai dasar pembuatan diorama, kecuali .....",
+            options: ["kain", "kertas", "kayu", "pasir"],
+            correct: 3
+          },
+          {
+            question: "Kaligrafi adalah seni yang menonjolkan keindahan ....",
+            options: ["gambar", "tulisan huruf", "warna", "bentuk"],
+            correct: 1
+          },
+          {
+            question: "Bahan yang sering digunakan dalam seni kriya adalah . . . .",
+            options: ["cat air dan kuas", "tanah liat, kayu, dan kain", "pensil warna dan kertas", "not balok dan alat musik"],
+            correct: 1
+          },
+          {
+            question: "Teknik membuat patung dengan cara memahat atau mengurangi bagian-bagian yang tidak diperlukan dari sebuah bongkahan bahan disebut.....",
+            options: ["modeling", "pahat", "casting", "assemblage"],
+            correct: 1
+          },
+          {
+            question: "Seni rupa dua dimensi adalah karya seni yang....",
+            options: ["memiliki panjang, lebar, dan tinggi", "hanya memiliki panjang dan lebar", "bisa dipegang dan diraba", "bergerak dan berubah bentuk"],
+            correct: 1
+          },
+          {
+            question: "Keramik dan gerabah termasuk jenis seni....",
+            options: ["kriya", "instalasi", "patung", "lingkungan"],
+            correct: 0
+          },
+          {
+            question: "Bahan yang biasa digunakan untuk membuat karya seni rupa dua dimensi adalah ....",
+            options: ["tanah liat", "kayu", "kertas dan kanvas", "besi"],
+            correct: 2
+          },
+          {
+            question: "Unsur rupa yang merupakan salah satu wujud keindahan yang dapat dicerap oleh mata manusia ialah ....",
+            options: ["bentuk", "bidang", "warna", "tekstur"],
+            correct: 2
+          },
+          {
+            question: "Menurut dimensinya, poster termasuk jenis karya seni rupa.....",
+            options: ["dua dimensi", "tiga dimensi", "empat dimensi", "lima dimensi"],
+            correct: 0
+          },
+          {
+            question: "Berikut yang membuat karya seni kriya menjadi unik adalah ....",
+            options: ["ukurannya yang besar", "warnanya yang mencolok", "sentuhan tangan dan kreativitas pembuatnya", "harganya yang mahal"],
+            correct: 2
+          },
+          {
+            question: "Warna merah melambangkan....",
+            options: ["kesucian", "keberanian", "kelembutan", "kesedihan"],
+            correct: 1
+          },
+          {
+            question: "Melukis atau menggambar sebaiknya diawali dengan membuat.....",
+            options: ["objek gambar", "kerangka gambar", "sketsa gambar", "tiruan gambar"],
+            correct: 2
+          },
+          {
+            question: "Teknik pahat digunakan untuk membuat patung berbahan....",
+            options: ["lilin", "kayu", "plastisin", "logam"],
+            correct: 1
+          },
+          {
+            question: "Berikut yang bukan alat dan bahan untuk membuat patung adalah .....",
+            options: ["kayu", "kaca", "plastisin", "batu"],
+            correct: 1
+          },
+          {
+            question: "Unsur yang paling penting dalam karya seni rupa dua dimensi adalah . . . .",
+            options: ["warna", "ruangan", "garis", "waktu"],
+            correct: 2
+          },
+          {
+            question: "Benda berikut yang memiliki tekstur halus adalah.....",
+            options: ["kaca", "batu", "kulit salak", "batang pohon"],
+            correct: 0
+          },
+          {
+            question: "Contoh karya seni rupa murni tiga dimensi adalah ....",
+            options: ["diorama", "teko", "gelas", "meja ukir"],
+            correct: 0
+          },
+          {
+            question: "Berikut yang dimaksud dengan seni instalasi adalah.....",
+            options: ["gambar yang ditempel di dinding", "patung yang terbuat dari tanah liat", "karya seni yang dibuat dengan menyusun berbagai benda", "lukisan yang sangat besar"],
+            correct: 2
+          },
+          {
+            question: "Alat yang digunakan untuk membuat lukisan dengan cat air adalah...",
+            options: ["spatula", "kuas", "pensil", "spidol"],
+            correct: 1
+          },
+          {
+            question: "Diorama rumah adat dapat dibuat dari . . . .",
+            options: ["kertas karton", "kardus", "kayu", "kaca"],
+            correct: 0
+          },
+          {
+            question: "Contoh karya seni rupa dua dimensi yang dapat dijumpai di lingkungan di sekitar adalah.....",
+            options: ["poster", "bangunan", "patung", "vas bunga"],
+            correct: 0
+          },
+          {
+            question: "Contoh karya seni rupa tiga dimensi adalah....",
+            options: ["lukisan", "poster", "foto", "seni arsitektur"],
+            correct: 3
+          },
+          {
+            question: "Karya seni rupa tiga dimensi dapat dilihat dari....",
+            options: ["satu sisi saja", "semua sisi", "atas saja", "dalam saja"],
+            correct: 1
+          },
+          {
+            question: "Contoh karya seni instalasi yang sederhana adalah....",
+            options: ["Menara Eiffel", "lukisan pemandangan", "patung kuda", "menara dari kardus bekas"],
+            correct: 3
+          }
+      ]
+      }
+    };
+
+    questionBank["IPAS"]["Bab 4: Ini Khas Daerahku"] = [
+      { question: "Organisme yang menunjukkan berbagai macam variasi pada komunitas, ekosistem, dan spesies dapat menimbulkan", options: ["Varietas", "spesies baru", "keanekaragaman hayati", "habitat baru"], correct: 2 },
+      { question: "Perbedaan warna kulit pada orang asal Afrika, Eropa, dan Asia merupakan salah satu keanekaragaman hayati yang termasuk tingkat....", options: ["gen", "ekosistem", "spesies", "populasi"], correct: 0 },
+      { question: "Hasil perkebunan yang dimanfaatkan untuk membuat obat malaria adalah ....", options: ["kina", "rosela", "karet", "kelapa sawit"], correct: 0 },
+      { question: "Perhatikan pernyataan berikut!\n1) Menangkap ikan.\n2) Menyelam untuk mengambil mutiara.\n3) Membudidayakan rumput laut dan kerang mutiara.\nPernyataan tersebut dilakukan oleh penduduk di daerah.....", options: ["pegunungan", "dataran tinggi", "dataran rendah", "pantai"], correct: 3 },
+      { question: "Persebaran flora yang didominasi oleh vegetasi hutan hujan tropis yang selalu basah terdapat di Indonesia bagian.....", options: ["tengah", "barat", "timur", "peralihan"], correct: 1 },
+      { question: "Ciri-ciri fauna tipe Asiatis, kecuali...", options: ["banyak terdapat jenis ikan air tawar", "terdapat berbagai macam kera", "banyak spesies mamalia yang berukuran besar", "banyak jenis burung warna-warni"], correct: 3 },
+      { question: "Padang rumput yang luas dengan diselingi adanya pepohonan atau semak-semak disebut …..", options: ["sabana", "tundra", "stepa", "hutan musim"], correct: 0 },
+      { question: "Garis khayal yang membatasi wilayah flora dan fauna di Indonesia bagian barat dengan bagian tengah adalah garis ....", options: ["lintang", "bujur", "Wallace", "Weber"], correct: 2 },
+      { question: "Fauna yang terdapat di Indonesia barat adalah....", options: ["harimau, kanguru, dan gajah", "gajah, cenderawasih, dan babi rusa", "badak, gajah, dan harimau", "gajah, walabi, dan harimau"], correct: 2 },
+      { question: "Menurut sifatnya, sumber daya alam digolongkan menjadi dua, yaitu.....", options: ["dapat dibeli dan dikembalikan", "dapat diperbarui dan tak dapat diperbarui", "dapat digali dan tak dapat digali", "dapat dijual dan tak dapat dijual"], correct: 1 },
+      { question: "Di bawah ini yang termasuk sumber daya alam yang dapat diperbarui adalah.....", options: ["air, hewan, dan tumbuhan", "air, gas, dan minyak bumi", "air, tanah, dan batu bara", "batu bara, hewan, dan air"], correct: 0 },
+      { question: "Cara yang baik dalam memanfaatkan sumber daya alam di laut adalah....", options: ["menangkap ikan dengan bom", "menggunakan racun untuk menangkap ikan", "menangkap ikan mengunakan pancing", "menangkap ikan dengan pukat harimau"], correct: 2 },
+      { question: "Daerah yang lebih tinggi dari daerah sekitarnya dengan ketinggian puncaknya di atas 600 mdpl adalah....", options: ["dataran tinggi", "dataran rendah", "gunung", "pegunungan"], correct: 2 },
+      { question: "Berikut sumber daya alam terbarukan adalah....", options: ["tumbuhan", "batu bara", "gas alam", "minyak bumi"], correct: 0 },
+      { question: "Sumber daya alam energi adalah", options: ["minyak bumi, gas alam, dan emas", "gas alam, perak dan tembaga", "emas, perak, dan bauksit", "gas alam, minyak bumi, dan batu bara"], correct: 3 },
+      { question: "Upaya pelestarian sumber daya alam, kecuali . . . .", options: ["melakukan reboisasi", "mengembangbiakkan flora dan fauna", "mengolah tanah dengan baik", "mengubah hutan menjadi perkebunan"], correct: 3 },
+      { question: "Jati dan mahoni dimanfaatkan untuk.....", options: ["bahan makanan", "obat-obatan", "sumber energi", "bahan bangunan"], correct: 3 },
+      { question: "Sumber daya di Bangka, Belitung, dan Singkep adalah...", options: ["batu bara", "timah", "marmer", "emas"], correct: 1 },
+      { question: "Sumber daya alam untuk bahan obat dan korek api adalah", options: ["yodium", "tembaga", "bauksit", "belerang"], correct: 3 },
+      { question: "Ombilin dan Sawahlunto memiliki daerah penambangan", options: ["minyak bumi", "bijih aluminium", "emas", "batu bara"], correct: 3 },
+      { question: "Jenis pekerjaan yang tidak dapat dilakukan masyarakat di dataran tinggi adalah.....", options: ["membudidayakan rumput laut", "perkebunan", "pertanian", "perdagangan"], correct: 0 },
+      { question: "Petani garam banyak dilakukan oleh penduduk yang tinggal di daerah...", options: ["dataran tinggi", "pantai", "dataran rendah", "pegunungan"], correct: 1 },
+      { question: "Penduduk yang tinggal di dataran tinggi biasanya bekerja di", options: ["perkantoran", "perikanan", "dataran rendah", "perkebunan"], correct: 3 },
+      { question: "Penduduk dataran rendah di perkotaan melakukan kegiatan ekonomi berupa....", options: ["pertanian", "perkebunan", "industri", "berladang"], correct: 2 },
+      { question: "Pengaruh masyarakat pendatang dalam bidang budaya adalah", options: ["adanya pementasan wayang kulit", "munculnya sikap gotong royong", "bertambahnya permukiman", "muncul sikap toleransi"], correct: 3 },
+      { question: "Penyatuan dua kebudayaan asli menjadi Kebudayaan baru sehingga menghasilkan kebudayaan campuran disebut.", options: ["Asimilasi", "Akulturasi", "Evolusi", "komunikasi"], correct: 0 },
+      { question: "Masuknya pendatang baru lambat laun akan menjadi beban bagi daerah yang baru. Hal tersebut dikarenakan", options: ["kebutuhan tempat tinggal akan semakin meningkat dengan adanya orang-orang baru", "masalah sampah semakin berkurang", "ketiadaan pihak untuk mengatasi masalah yang timbul", "jenis pekerjaan semakin beragam"], correct: 0 },
+      { question: "Pengaruh pendatang, terhadap permasalahan lingkungan yaitu …..", options: ["tidak terjadi alih fungsi lahan", "munculnya berbagai jenis pekerjaan", "adanya percampuran kebudayaan", "jumlah sampah yang banyak sehingga menimbulkan penyakit"], correct: 3 },
+      { question: "Percampuran dua kebudayaan yang muncul karena masuknya unsur budaya asing di suatu daerah disebut", options: ["asimilasi", "akulturasi", "evolusi", "komunikasi"], correct: 1 },
+      { question: "Kehadiran masyarakat pendatang disebabkan oleh", options: ["perbedaan kekayaan alam", "mencegah terjadinya akulturasi", "lahan pertanian semakin berkurang", "sumber daya alam yang cepat habis"], correct: 0 }
+    ];
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    function getRandomQuote() {
+      return motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+    }
+
+    function renderLoginPage() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
+          <div class="card text-center">
+            <h1 class="text-4xl font-bold mb-6" style="color: ${config.text_color || defaultConfig.text_color};">${config.app_title || defaultConfig.app_title}</h1>
+            <div class="mb-6 p-4 rounded-lg" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+              <p class="text-lg font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">${getRandomQuote()}</p>
+            </div>
+            <div class="mb-6">
+              <label class="block text-left mb-2 font-semibold" style="color: ${config.text_color || defaultConfig.text_color};" for="studentName">${config.login_label || defaultConfig.login_label}</label>
+              <input type="text" id="studentName" class="w-full p-3 border-2 rounded-lg" style="border-color: ${config.secondary_action_color || defaultConfig.secondary_action_color};" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="mb-6">
+              <label class="block text-left mb-2 font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">Pilih Kelas</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button class="btn btn-secondary class-btn" data-class="4A">Kelas 4A</button>
+                <button class="btn btn-secondary class-btn" data-class="4B">Kelas 4B</button>
+                <button class="btn btn-secondary class-btn" data-class="4C">Kelas 4C</button>
+                <button class="btn btn-secondary class-btn" data-class="4D">Kelas 4D</button>
+              </div>
+            </div>
+            <button id="loginBtn" class="btn btn-primary w-full" disabled>Masuk</button>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      const studentNameInput = document.getElementById('studentName');
+      const loginBtn = document.getElementById('loginBtn');
+      const classButtons = document.querySelectorAll('.class-btn');
+
+      classButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          classButtons.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          currentClass = btn.dataset.class;
+          updateLoginButton();
+        });
+      });
+
+      studentNameInput.addEventListener('input', () => {
+        updateLoginButton();
+      });
+
+      function updateLoginButton() {
+        if (studentNameInput.value.trim() && currentClass) {
+          loginBtn.disabled = false;
+        } else {
+          loginBtn.disabled = true;
+        }
+      }
+
+      loginBtn.addEventListener('click', () => {
+        currentStudent = studentNameInput.value.trim();
+        renderMainMenu();
+      });
+    }
+
+    function renderMainMenu() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+          <div class="card">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h2 class="text-3xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Selamat Datang, ${currentStudent}!</h2>
+                <p class="text-lg" style="color: ${config.text_color || defaultConfig.text_color};">Kelas ${currentClass}</p>
+              </div>
+              <button id="logoutBtn" class="btn btn-secondary">Keluar</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="card" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+                <h3 class="text-2xl font-bold mb-4" style="color: ${config.text_color || defaultConfig.text_color};">${config.subject_menu_title || defaultConfig.subject_menu_title}</h3>
+                <button id="subjectMenuBtn" class="btn btn-primary w-full">📚 Pilih Mata Pelajaran</button>
+              </div>
+              <div class="card" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+                <h3 class="text-2xl font-bold mb-4" style="color: ${config.text_color || defaultConfig.text_color};">${config.ranking_menu_title || defaultConfig.ranking_menu_title}</h3>
+                <button id="rankingBtn" class="btn btn-primary w-full">🏆 Lihat Ranking</button>
+              </div>
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        currentStudent = null;
+        currentClass = null;
+        renderLoginPage();
+      });
+
+      document.getElementById('subjectMenuBtn').addEventListener('click', () => {
+        renderSubjectMenu();
+      });
+
+      document.getElementById('rankingBtn').addEventListener('click', () => {
+        renderRanking();
+      });
+    }
+
+    function renderSubjectMenu() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      
+      const subjects = [
+        { name: "Pendidikan Pancasila", icon: "🇮🇩", chapters: ["Bab 1: Mengenal Lingkungan Sekitar", "Bab 2: Aku Anak yang Disiplin"] },
+        { name: "Matematika", icon: "🔢", chapters: ["Bab 1: Bilangan Cacah sampai 10.000", "Bab 2: Pecahan", "Bab 3: Pola Gambar dan Pola Bilangan"] },
+        { name: "Bahasa Indonesia", icon: "📖", chapters: ["Bab 1: Sudah Besar", "Bab 2: Di Bawah Atap", "Bab 3: Lihat Sekitar", "Bab 4: Meliuk dan Menerjang"] },
+        { name: "IPAS", icon: "🔬", chapters: ["Bab 1: Energi", "Bab 2: Gaya", "Bab 3: Di Sini Tempat Tinggalku", "Bab 4: Ini Khas Daerahku"] },
+        { name: "Seni Rupa", icon: "🎨", chapters: ["Bab 1: Menggambar Sketsa", "Bab 2: Menelaah Karakteristik Alat dan Bahan", "Bab 3: Mengkreasikan Karya Seni Rupa Dua Dimensi dan Tiga Dimensi"] },
+        { name: "Budaya Melayu Riau", icon: "🏛️", chapters: ["Ujian Akhir Semester"] }
+      ];
+
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 1000px; margin: 0 auto;">
+          <div class="card">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-3xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Pilih Mata Pelajaran</h2>
+              <button id="backToMainBtn" class="btn btn-secondary">← Kembali</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${subjects.map(subject => `
+                <div class="card subject-card" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20; cursor: pointer;" data-subject="${subject.name}">
+                  <div class="text-center">
+                    <div class="text-4xl mb-3">${subject.icon}</div>
+                    <h3 class="text-xl font-bold mb-3" style="color: ${config.text_color || defaultConfig.text_color};">${subject.name}</h3>
+                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">${subject.chapters.length} Bab Tersedia</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      document.getElementById('backToMainBtn').addEventListener('click', () => {
+        renderMainMenu();
+      });
+
+      document.querySelectorAll('.subject-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const subjectName = card.dataset.subject;
+          const subject = subjects.find(s => s.name === subjectName);
+          renderChapterMenu(subject);
+        });
+      });
+    }
+
+    function renderChapterMenu(subject) {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+          <div class="card">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h2 class="text-3xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">${subject.icon} ${subject.name}</h2>
+                <p class="text-lg" style="color: ${config.text_color || defaultConfig.text_color};">Pilih Bab yang ingin dipelajari</p>
+              </div>
+              <button id="backToSubjectBtn" class="btn btn-secondary">← Kembali</button>
+            </div>
+            <div class="space-y-3">
+              ${subject.chapters.map(chapter => {
+                const questionsExist = questionBank[subject.name]?.[chapter]?.length > 0;
+                const questionCount = questionsExist ? questionBank[subject.name][chapter].length : 0;
+                const displayText = questionsExist ? `(${questionCount} Soal)` : '(Segera Hadir)';
+                
+                return `
+                  <button class="btn btn-primary w-full text-left chapter-btn" data-subject="${subject.name}" data-chapter="${chapter}">
+                    📚 ${chapter} ${displayText}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      document.getElementById('backToSubjectBtn').addEventListener('click', () => {
+        renderSubjectMenu();
+      });
+
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const subjectName = btn.dataset.subject;
+          const chapterName = btn.dataset.chapter;
+          
+          // Check if questions exist for this subject and chapter
+          const questionsExist = questionBank[subjectName]?.[chapterName]?.length > 0;
+          
+          if (questionsExist) {
+            startTest(subjectName, chapterName);
+          } else {
+            // Show coming soon message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'fixed top-4 right-4 bg-yellow-500 text-white p-4 rounded-lg shadow-lg z-50';
+            messageDiv.innerHTML = `
+              <p class="font-semibold">📚 ${chapterName}</p>
+              <p class="text-sm">Soal untuk bab ini sedang dalam pengembangan</p>
+            `;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+              messageDiv.remove();
+            }, 3000);
+          }
+        });
+      });
+    }
+
+    function startTest(subject, bab) {
+      const questionsForBab = questionBank[subject]?.[bab] || [];
+      
+      // Tentukan jumlah soal berdasarkan mata pelajaran dan bab
+      let questionCount = 25; // default
+      if (subject === "Pendidikan Pancasila" && bab === "Bab 1: Mengenal Lingkungan Sekitar") {
+        questionCount = 35;
+      } else if (subject === "Pendidikan Pancasila" && bab === "Bab 2: Aku Anak yang Disiplin") {
+        questionCount = 30;
+      } else if (subject === "Seni Rupa" && bab === "Bab 1: Menggambar Sketsa") {
+        questionCount = 30;
+      } else if (subject === "Seni Rupa" && bab === "Bab 2: Menelaah Karakteristik Alat dan Bahan") {
+        questionCount = 30;
+      } else if (subject === "Budaya Melayu Riau" && bab === "Ujian Akhir Semester") {
+        questionCount = 30;
+      }
+      
+      // Ambil soal secara acak sesuai jumlah yang ditentukan
+      const selectedQuestions = shuffleArray(questionsForBab).slice(0, Math.min(questionCount, questionsForBab.length));
+      currentQuestions = selectedQuestions.map(q => ({
+        ...q,
+        options: shuffleArray(q.options.map((opt, idx) => ({ text: opt, originalIndex: idx })))
+      }));
+      currentAnswers = new Array(currentQuestions.length).fill(null);
+      currentQuestionIndex = 0;
+      testResults = { subject, bab };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      const question = currentQuestions[currentQuestionIndex];
+      
+      const isEssay = question.type === 'essay';
+      
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+          <div class="card">
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Soal ${currentQuestionIndex + 1} dari ${currentQuestions.length} ${isEssay ? '(Essay)' : ''}</h3>
+                <span class="text-lg font-semibold" style="color: ${config.primary_action_color || defaultConfig.primary_action_color};">${testResults.subject} - ${testResults.bab}</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                <div class="h-3 rounded-full transition-all" style="width: ${((currentQuestionIndex + 1) / currentQuestions.length) * 100}%; background: ${config.primary_action_color || defaultConfig.primary_action_color};"></div>
+              </div>
+            </div>
+            <div class="mb-6">
+              <p class="text-xl font-semibold mb-4" style="color: ${config.text_color || defaultConfig.text_color}; white-space: pre-line;">${question.question}</p>
+              <div id="optionsContainer">
+                ${isEssay ? `
+                  <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Tulis jawaban Anda di bawah ini:</label>
+                    <textarea 
+                      id="essayAnswer" 
+                      class="w-full p-4 border-2 rounded-lg resize-none" 
+                      style="border-color: ${config.secondary_action_color || defaultConfig.secondary_action_color}; min-height: 120px; font-size: 16px;"
+                      placeholder="Tuliskan jawaban lengkap dengan langkah-langkah penyelesaian..."
+                    ></textarea>
+                  </div>
+                ` : question.options.map((opt, idx) => `
+                  <div class="question-option" data-index="${idx}">
+                    <span class="font-semibold">${String.fromCharCode(97 + idx)}.</span> ${opt.text}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex gap-3">
+              ${currentQuestionIndex > 0 ? '<button id="prevBtn" class="btn btn-secondary">← Sebelumnya</button>' : ''}
+              <button id="nextBtn" class="btn btn-primary flex-1" disabled>${currentQuestionIndex === currentQuestions.length - 1 ? 'Selesai' : 'Selanjutnya →'}</button>
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+
+      if (isEssay) {
+        const essayAnswer = document.getElementById('essayAnswer');
+        
+        if (currentAnswers[currentQuestionIndex] !== null) {
+          essayAnswer.value = currentAnswers[currentQuestionIndex];
+          nextBtn.disabled = false;
+        }
+
+        essayAnswer.addEventListener('input', () => {
+          currentAnswers[currentQuestionIndex] = essayAnswer.value.trim();
+          nextBtn.disabled = essayAnswer.value.trim() === '';
+        });
+      } else {
+        const options = document.querySelectorAll('.question-option');
+
+        if (currentAnswers[currentQuestionIndex] !== null) {
+          options[currentAnswers[currentQuestionIndex]].classList.add('selected');
+          nextBtn.disabled = false;
+        }
+
+        options.forEach(option => {
+          option.addEventListener('click', () => {
+            options.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            currentAnswers[currentQuestionIndex] = parseInt(option.dataset.index);
+            nextBtn.disabled = false;
+          });
+        });
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (currentQuestionIndex === currentQuestions.length - 1) {
+          calculateResults();
+        } else {
+          currentQuestionIndex++;
+          renderQuestion();
+        }
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          currentQuestionIndex--;
+          renderQuestion();
+        });
+      }
+    }
+
+    async function calculateResults() {
+      let correctCount = 0;
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === 'essay') {
+          // For essay questions, we'll give full marks if answered (manual grading would be needed in real scenario)
+          if (currentAnswers[idx] && currentAnswers[idx].trim() !== '') {
+            correctCount++;
+          }
+        } else {
+          const selectedOption = q.options[currentAnswers[idx]];
+          if (selectedOption && selectedOption.originalIndex === q.correct) {
+            correctCount++;
+          }
+        }
+      });
+
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      
+      const saveBtn = document.createElement('button');
+      saveBtn.innerHTML = '<span class="spinner"></span>Menyimpan hasil...';
+      saveBtn.disabled = true;
+      saveBtn.className = 'btn btn-primary';
+
+      const result = await window.dataSdk.create({
+        tanggal: new Date().toISOString(),
+        nama_siswa: currentStudent,
+        kelas: currentClass,
+        mata_pelajaran: testResults.subject,
+        bab: testResults.bab,
+        nilai: score
+      });
+
+      if (result.isOk) {
+        renderResults(score, correctCount);
+      } else {
+        alert('Gagal menyimpan hasil. Silakan coba lagi.');
+      }
+    }
+
+    function renderResults(score, correctCount) {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      
+      appContainer.innerHTML = `
+        <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+          <div class="card text-center">
+            <h2 class="text-4xl font-bold mb-4" style="color: ${config.text_color || defaultConfig.text_color};">Hasil Tes</h2>
+            <div class="mb-6 p-8 rounded-lg" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+              <p class="text-6xl font-bold mb-2" style="color: ${config.primary_action_color || defaultConfig.primary_action_color};">${score}</p>
+              <p class="text-2xl" style="color: ${config.text_color || defaultConfig.text_color};">Benar: ${correctCount} dari ${currentQuestions.length} soal</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <button id="reviewBtn" class="btn btn-secondary">📝 Lihat Pembahasan</button>
+              <button id="retryBtn" class="btn btn-primary">🔄 Ulangi Tes</button>
+              <button id="homeBtn" class="btn btn-primary">🏠 Menu Utama</button>
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      document.getElementById('reviewBtn').addEventListener('click', () => {
+        renderReview();
+      });
+
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        startTest(testResults.subject, testResults.bab);
+      });
+
+      document.getElementById('homeBtn').addEventListener('click', () => {
+        renderMainMenu();
+      });
+    }
+
+    function renderReview() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      
+      let reviewHTML = `
+        <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+          <div class="card">
+            <h2 class="text-3xl font-bold mb-6" style="color: ${config.text_color || defaultConfig.text_color};">Pembahasan Soal</h2>
+      `;
+
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === 'essay') {
+          const userAnswer = currentAnswers[idx] || 'Tidak dijawab';
+          const hasAnswer = userAnswer.trim() !== '' && userAnswer !== 'Tidak dijawab';
+
+          reviewHTML += `
+            <div class="mb-6 p-4 rounded-lg" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+              <p class="font-bold mb-3" style="color: ${config.text_color || defaultConfig.text_color}; white-space: pre-line;">Soal ${idx + 1} (Essay): ${q.question}</p>
+              <div class="mb-3">
+                <p class="font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Jawaban Anda:</p>
+                <div class="p-3 rounded border-2" style="border-color: ${hasAnswer ? '#22c55e' : '#ef4444'}; background: ${hasAnswer ? '#dcfce7' : '#fee2e2'};">
+                  <p style="color: ${config.text_color || defaultConfig.text_color}; white-space: pre-line;">${userAnswer} ${hasAnswer ? '✓' : '✗'}</p>
+                </div>
+              </div>
+              <div>
+                <p class="font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Jawaban yang Diharapkan:</p>
+                <div class="p-3 rounded border-2 border-green-500 bg-green-50">
+                  <p class="text-green-800 font-semibold">${q.correctAnswer}</p>
+                </div>
+              </div>
+              <div class="mt-3">
+                <p class="font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Penjelasan:</p>
+                <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">${q.explanation}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          const selectedOption = q.options[currentAnswers[idx]];
+          const isCorrect = selectedOption && selectedOption.originalIndex === q.correct;
+          const correctOption = q.options.find(opt => opt.originalIndex === q.correct);
+
+          reviewHTML += `
+            <div class="mb-6 p-4 rounded-lg" style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+              <p class="font-bold mb-3" style="color: ${config.text_color || defaultConfig.text_color};">Soal ${idx + 1}: ${q.question}</p>
+              <p class="mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Jawaban Anda: <span class="${isCorrect ? 'text-green-600' : 'text-red-600'} font-semibold">${selectedOption ? selectedOption.text : 'Tidak dijawab'} ${isCorrect ? '✓' : '✗'}</span></p>
+              ${!isCorrect ? `<p style="color: ${config.text_color || defaultConfig.text_color};">Jawaban Benar: <span class="text-green-600 font-semibold">${correctOption.text} ✓</span></p>` : ''}
+            </div>
+          `;
+        }
+      });
+
+      reviewHTML += `
+            <div class="flex gap-3">
+              <button id="retryBtn" class="btn btn-primary flex-1">🔄 Ulangi Tes</button>
+              <button id="homeBtn" class="btn btn-primary flex-1">🏠 Menu Utama</button>
+            </div>
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      appContainer.innerHTML = reviewHTML;
+
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        startTest(testResults.subject, testResults.bab);
+      });
+
+      document.getElementById('homeBtn').addEventListener('click', () => {
+        renderMainMenu();
+      });
+    }
+
+    let allTestResults = [];
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allTestResults = data || [];
+      }
+    };
+
+    function renderRanking() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const appContainer = document.getElementById('app');
+      
+      const sortedResults = [...allTestResults].sort((a, b) => b.nilai - a.nilai);
+
+      let rankingHTML = `
+        <div class="fade-in" style="max-width: 1000px; margin: 0 auto;">
+          <div class="card">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-3xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">🏆 ${config.ranking_menu_title || defaultConfig.ranking_menu_title}</h2>
+              <button id="backBtn" class="btn btn-secondary">← Kembali</button>
+            </div>
+      `;
+
+      if (sortedResults.length === 0) {
+        rankingHTML += `<p class="text-center text-xl" style="color: ${config.text_color || defaultConfig.text_color};">Belum ada data hasil tes.</p>`;
+      } else {
+        rankingHTML += `
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr style="background: ${config.secondary_action_color || defaultConfig.secondary_action_color}20;">
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Peringkat</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Nama</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Kelas</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Mata Pelajaran</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Bab</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Nilai</th>
+                  <th class="p-3 text-left" style="color: ${config.text_color || defaultConfig.text_color};">Tanggal</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        sortedResults.forEach((result, idx) => {
+          const date = new Date(result.tanggal);
+          const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '';
+          
+          rankingHTML += `
+            <tr class="border-b">
+              <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${medal} ${idx + 1}</td>
+              <td class="p-3 font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">${result.nama_siswa}</td>
+              <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${result.kelas}</td>
+              <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${result.mata_pelajaran}</td>
+              <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${result.bab}</td>
+              <td class="p-3 font-bold" style="color: ${config.primary_action_color || defaultConfig.primary_action_color};">${result.nilai}</td>
+              <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${formattedDate}</td>
+            </tr>
+          `;
+        });
+
+        rankingHTML += `
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      rankingHTML += `
+          </div>
+          <div class="copyright" style="color: ${config.text_color || defaultConfig.text_color};">
+            © Copyright cikguujunid
+          </div>
+        </div>
+      `;
+
+      appContainer.innerHTML = rankingHTML;
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        renderMainMenu();
+      });
+    }
+
+
+
+    async function initApp() {
+      const initResult = await window.dataSdk.init(dataHandler);
+      if (!initResult.isOk) {
+        console.error("Failed to initialize data SDK");
+      }
+      renderLoginPage();
+    }
+
+    const element = {
+      defaultConfig,
+      onConfigChange: async (config) => {
+        document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.primary_action_color || defaultConfig.primary_action_color} 100%)`;
+        
+        const titleElements = document.querySelectorAll('h1, h2, h3');
+        titleElements.forEach(el => {
+          el.style.color = config.text_color || defaultConfig.text_color;
+        });
+
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+          card.style.background = config.surface_color || defaultConfig.surface_color;
+        });
+
+        const primaryButtons = document.querySelectorAll('.btn-primary');
+        primaryButtons.forEach(btn => {
+          btn.style.background = config.primary_action_color || defaultConfig.primary_action_color;
+        });
+
+        const secondaryButtons = document.querySelectorAll('.btn-secondary');
+        secondaryButtons.forEach(btn => {
+          btn.style.background = config.secondary_action_color || defaultConfig.secondary_action_color;
+          btn.style.color = config.text_color || defaultConfig.text_color;
+        });
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["app_title", config.app_title || defaultConfig.app_title],
+        ["login_label", config.login_label || defaultConfig.login_label],
+        ["subject_menu_title", config.subject_menu_title || defaultConfig.subject_menu_title],
+        ["ranking_menu_title", config.ranking_menu_title || defaultConfig.ranking_menu_title]
+      ])
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init(element);
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99be8351e6abfda6',t:'MTc2MjcwMzkyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
